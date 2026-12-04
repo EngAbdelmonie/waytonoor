@@ -102,7 +102,7 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
     document.dispatchEvent(new CustomEvent('wtn:progress'));
   }
-  function store() { var st = load(); st.lessons = st.lessons || {}; st.unitQuiz = st.unitQuiz || {}; st.checklist = st.checklist || {}; return st; }
+  function store() { var st = load(); st.lessons = st.lessons || {}; st.unitQuiz = st.unitQuiz || {}; st.checklist = st.checklist || {}; st.deferred3 = st.deferred3 || { registered: false, confirmed: false, done: false, note: '' }; return st; }
 
   /* ---------- mobile nav ---------- */
   var toggle = document.querySelector('.nav-toggle');
@@ -445,6 +445,90 @@
     });
   });
 
+  /* ---------- Item 17 (Option 1): the deferred task of rung 3 ----------
+     «Your First Ramadan Experience» is registered in this same store
+     (st.deferred3) at the moment rung 3 first lights with the task
+     undone — the deferred form never blocks the lighting or the opening
+     of rung 4. The seasonal surfacing derives the Hijri month locally
+     (Umm al-Qura calendar built into the browser; no server, no
+     personal data): Sha'ban shows the preparation banner, Ramadan
+     shows the opening banner — on the rung-3 page and the journey
+     index, and only for a learner whose task is registered and undone.
+     Mechanism (b), as adopted: the calendar alone never opens the
+     task; it opens only when the learner taps the self-confirmation
+     («Ramadan has begun where I live»), and only then can the task's
+     own completion field — the site's existing practice chrome — be
+     used. Completing it shows the deferred completion celebration. */
+  function hijriMonthNow() {
+    var calendars = ['en-u-ca-islamic-umalqura', 'en-u-ca-islamic'];
+    for (var c = 0; c < calendars.length; c++) {
+      try {
+        var parts = new Intl.DateTimeFormat(calendars[c], { month: 'numeric' }).formatToParts(new Date());
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'month') return parseInt(parts[i].value, 10);
+        }
+      } catch (e) { /* try the next calendar */ }
+    }
+    return null;
+  }
+  function paintDeferred() {
+    var st = store();
+    var d = st.deferred3;
+    if (typeof d.registered !== 'boolean') d.registered = !!d.registered;
+    if (typeof d.confirmed !== 'boolean') d.confirmed = !!d.confirmed;
+    if (typeof d.done !== 'boolean') d.done = !!d.done;
+    if (typeof d.note !== 'string') d.note = d.note || '';
+    /* Registration: the moment rung 3 first lights with the task undone. */
+    if (!d.registered && !d.done && levelComplete(st, 3)) {
+      d.registered = true; st.deferred3 = d; save(st);
+      st = store(); d = st.deferred3;
+    }
+    var month = hijriMonthNow();
+    var pending = d.registered && !d.done;
+    document.querySelectorAll('[data-deferred-banner]').forEach(function (el) {
+      if (pending && month === 8) { el.textContent = S.deferredBannerShaban || ''; el.style.display = ''; }
+      else if (pending && month === 9) { el.textContent = S.deferredBannerRamadan || ''; el.style.display = ''; }
+      else { el.style.display = 'none'; }
+    });
+    document.querySelectorAll('[data-deferred-note]').forEach(function (el) {
+      el.textContent = pending ? (S.deferredIndexNote || '') : '';
+      el.style.display = pending ? '' : 'none';
+    });
+    document.querySelectorAll('[data-deferred-task]').forEach(function (box) {
+      box.style.display = d.registered ? '' : 'none';
+      var cw = box.querySelector('[data-deferred-confirm-wrap]');
+      if (cw) cw.style.display = (pending && !d.confirmed && month === 9) ? '' : 'none';
+      var dw = box.querySelector('[data-deferred-do]');
+      if (dw) dw.style.display = (pending && d.confirmed) ? '' : 'none';
+      var cb = box.querySelector('input[data-deferred-done]');
+      if (cb) cb.checked = !!d.done;
+      var tag = box.querySelector('[data-deferred-done-tag]');
+      if (tag) tag.style.display = d.done ? '' : 'none';
+      var note = box.querySelector('input[data-deferred-note]');
+      if (note && document.activeElement !== note) note.value = d.note || '';
+      var cel = box.querySelector('[data-deferred-celebration]');
+      if (cel) cel.classList.toggle('show', !!d.done);
+    });
+  }
+  document.querySelectorAll('[data-deferred-confirm]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var st = store(); st.deferred3.confirmed = true; save(st);
+      paintDeferred();
+    });
+  });
+  document.querySelectorAll('input[data-deferred-done]').forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      var st = store(); st.deferred3.done = cb.checked; save(st);
+      paintDeferred(); paintLadders();
+    });
+  });
+  document.querySelectorAll('input[data-deferred-note]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var st = store(); st.deferred3.note = inp.value; save(st);
+    });
+  });
+  document.addEventListener('wtn:progress', function () { paintDeferred(); });
+
   /* ---------- level page locking ---------- */
   document.querySelectorAll('[data-level-page]').forEach(function (main) {
     var n = parseInt(main.getAttribute('data-level-page'), 10);
@@ -562,6 +646,7 @@
   document.querySelectorAll('[data-practice-box]').forEach(wirePractice);
   paintLadders();
   paintCompletion();
+  paintDeferred();
   document.addEventListener('wtn:progress', function () { paintLadders(); });
 
   /* ---------- round-2 structural: TOC, back-to-top, table wrapper ---------- */
