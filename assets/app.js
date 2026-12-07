@@ -144,7 +144,7 @@
       if (ls.practice && ls.best !== null && ls.best !== undefined) done++;
       if (ls.best !== null && ls.best !== undefined) { sum += ls.best; scored++; }
     }
-    return { done: done, total: info.lessons, avg: scored ? Math.round(sum / info.lessons) : null };
+    return { done: done, total: info.lessons, avg: scored ? Math.round(sum / scored) : null };
   }
 
   /* ---------- ladder rendering ---------- */
@@ -620,8 +620,48 @@
   if (gradForm) gradForm.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var done = document.querySelector('[data-graduate-done]');
-    if (done) done.style.display = '';
-    gradForm.querySelectorAll('input,select,textarea,button').forEach(function (el) { el.disabled = true; });
+    var status = gradForm.querySelector('[data-graduate-status]');
+    var btn = gradForm.querySelector('button[type="submit"]');
+    function showGrad(msg, isError) {
+      if (!status) return;
+      status.textContent = msg;
+      status.style.display = '';
+      status.classList.toggle('error', !!isError);
+    }
+    var endpoint = gradForm.getAttribute('data-endpoint') || '';
+    var gEmail = (gradForm.querySelector('[name="email"]').value || '').trim();
+    var gName = (gradForm.querySelector('[name="name"]').value || '').trim();
+    if (!gName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gEmail)) {
+      showGrad(S.gradInvalid || S.askInvalid, true);
+      return;
+    }
+    if (endpoint.indexOf('OWNER_INBOX_PENDING') !== -1) {
+      showGrad(S.askPending, true);
+      return;
+    }
+    var payload = {
+      name: gName,
+      email: gEmail,
+      language: gradForm.querySelector('[name="language"]').value,
+      timezone: (gradForm.querySelector('[name="timezone"]').value || '').trim(),
+      gender: gradForm.querySelector('[name="gender"]').value,
+      _subject: 'WayToNoor — companion request / طلب رفيق'
+    };
+    if (btn) btn.disabled = true;
+    showGrad(S.gradSending || S.askSending, false);
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('send failed');
+      if (status) status.style.display = 'none';
+      if (done) done.style.display = '';
+      gradForm.querySelectorAll('input,select,textarea,button').forEach(function (el) { el.disabled = true; });
+      track('companion_request', {});
+    }).catch(function () {
+      showGrad(S.gradError || S.askError, true);
+    }).then(function () { if (btn && !done) btn.disabled = false; if (btn && done && done.style.display !== 'none') btn.disabled = true; else if (btn) btn.disabled = false; });
   });
 
   /* ---------- Thiqa handover clicks (analytics) ---------- */
@@ -636,6 +676,103 @@
       track('handover_click', { placement: placement });
     });
   });
+
+  /* ---------- progress export / import (the visitor's own data, on this device) ---------- */
+  (function () {
+    var box = document.querySelector('[data-progress-tools]');
+    if (!box) return;
+    var status = box.querySelector('[data-progress-tools-status]');
+    function show(msg, isError) {
+      if (!status) return;
+      status.textContent = msg;
+      status.style.display = '';
+      status.classList.toggle('error', !!isError);
+    }
+    function collect() {
+      var out = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('wtn.') === 0) out[k] = localStorage.getItem(k);
+      }
+      return out;
+    }
+    var expBtn = box.querySelector('[data-progress-export]');
+    if (expBtn) expBtn.addEventListener('click', function () {
+      var data = collect();
+      if (!Object.keys(data).length) { show(S.progressEmpty || 'No progress yet.', true); return; }
+      var blob = new Blob([JSON.stringify({ app: 'waytonoor', version: 1, exportedAt: new Date().toISOString(), data: data }, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'waytonoor-progress.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      show(S.progressExported || 'Downloaded.', false);
+    });
+    var fileInput = box.querySelector('[data-progress-file]');
+    var impBtn = box.querySelector('[data-progress-import]');
+    if (impBtn && fileInput) impBtn.addEventListener('click', function () { fileInput.click(); });
+    if (fileInput) fileInput.addEventListener('change', function () {
+      var f = fileInput.files && fileInput.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = JSON.parse(String(reader.result || ''));
+          var data = parsed && parsed.data;
+          if (!data || typeof data !== 'object') throw new Error('bad file');
+          var keys = Object.keys(data).filter(function (k) { return k.indexOf('wtn.') === 0 && typeof data[k] === 'string'; });
+          if (!keys.length) throw new Error('no keys');
+          keys.forEach(function (k) { localStorage.setItem(k, data[k]); });
+          show(S.progressImported || 'Imported.', false);
+          setTimeout(function () { location.reload(); }, 900);
+        } catch (e) {
+          show(S.progressImportError || 'Invalid file.', true);
+        }
+      };
+      reader.readAsText(f);
+    });
+  })();
+
+  /* ---------- contact channels: WhatsApp float + live chat (owner order 2026-12-07) ---------- */
+  (function () {
+    var lang = (PD.lang || 'ar');
+    if (!document.querySelector('.wtn-wa-float')) {
+      var waText = lang === 'ar'
+        ? 'السلام عليكم، عندي سؤال عن طريق النور (WayToNoor)'
+        : 'Hello, I have a question about WayToNoor';
+      var a = document.createElement('a');
+      a.className = 'wtn-wa-float';
+      a.href = 'https://wa.me/201156307605?text=' + encodeURIComponent(waText);
+      a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', lang === 'ar' ? 'تحدث معنا على واتساب' : 'Chat with us on WhatsApp');
+      a.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.3.7 2.8 1 4.3 1 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.4 0-2.7-.4-3.9-1.1l-.3-.2-2.9 1.1 1.2-2.8-.2-.3a8.8 8.8 0 1 1 6.1 3.3zm4.9-6.5c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a10.7 10.7 0 0 1-5.2-4.6c-.4-.7.4-.6 1.1-2 .1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.2-.2-.5-.3z"/></svg>';
+      document.body.appendChild(a);
+      a.addEventListener('click', function () { track('whatsapp_click', {}); });
+    }
+    /* tawk.to live chat — loads only when the owner property id is set below */
+    var TAWK_PROPERTY_ID = 'TAWK_PENDING';
+    if (TAWK_PROPERTY_ID && TAWK_PROPERTY_ID !== 'TAWK_PENDING') {
+      window.Tawk_API = window.Tawk_API || {};
+      window.Tawk_LoadStart = new Date();
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://embed.tawk.to/' + TAWK_PROPERTY_ID + '/default';
+      s.charset = 'UTF-8';
+      s.setAttribute('crossorigin', '*');
+      document.head.appendChild(s);
+    }
+  })();
+
+  /* ---------- service worker (registered here so every page is covered) ---------- */
+  if ('serviceWorker' in navigator) {
+    try {
+      var appScript = document.querySelector('script[src$="assets/app.js"]');
+      if (appScript) {
+        var swUrl = new URL('../sw.js', appScript.src).href;
+        window.addEventListener('load', function () { navigator.serviceWorker.register(swUrl).catch(function () {}); });
+      }
+    } catch (e) {}
+  }
 
   /* ---------- wire everything ---------- */
   (PD.quizzes || []).forEach(function (quiz) {

@@ -962,7 +962,11 @@
       loadData(lang).then(function (data) {
         var ctx = buildCtx(el, data);
         if (MOUNT[ctx.game]) MOUNT[ctx.game](el, ctx);
-      }).catch(function () { /* data missing: station stays empty */ });
+      }).catch(function () {
+        el.innerHTML = '<p class="note" role="alert">' + (lang === 'ar'
+          ? 'تعذّر تحميل بيانات اللعبة — تحقّق من اتصالك ثم حدّث الصفحة.'
+          : 'The game data could not be loaded — check your connection and refresh the page.') + '</p>';
+      });
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
