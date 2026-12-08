@@ -762,3 +762,13 @@ body{line-height:1.7}
   .back-to-top{bottom:82px}
 }
 @media(prefers-reduced-motion:reduce){.nav-links a,.btn,.chip{transition:none}}
+
+/* قانون «التطبيق مش صفحة هبوط» (2026-12-09): طيّ التنقّل خلف زر القائمة حتى 1100px — شريط الروابط التسعة لا يسع العروض المتوسطة دون ازدحام/فيض أفقي */
+@media (min-width:761px) and (max-width:1100px){
+  .nav-toggle{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;font-size:.9rem}
+  .nav-links{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;flex-direction:column;flex-wrap:nowrap;padding:10px 16px 14px;border-bottom:1px solid var(--line);gap:2px;list-style:none}
+  .nav-links.open{display:flex;box-shadow:0 18px 24px rgba(15,76,76,.14)}
+  .nav-links a{min-height:48px;padding:10px 8px;font-size:1rem;border-radius:10px}
+  .site-header .container{position:relative}
+}
+img{max-width:100%}
