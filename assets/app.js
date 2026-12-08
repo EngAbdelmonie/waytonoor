@@ -562,6 +562,7 @@
   });
 
   /* ---------- ask-a-human: question form (form-to-email endpoint) ---------- */
+  var W3F_KEY = '4b1c8e4f-fbc1-4531-9e84-37c950315073';
   var askForm = document.querySelector('[data-ask-form]');
   if (askForm) {
     var askStatus = askForm.querySelector('[data-ask-status]');
@@ -593,7 +594,9 @@
         email: email,
         topic: askForm.querySelector('[name="topic"]').value,
         question: question,
-        _subject: 'WayToNoor — new question / سؤال جديد'
+        access_key: W3F_KEY,
+        subject: 'WayToNoor — new question / سؤال جديد',
+        from_name: 'WayToNoor Ask Form'
       };
       /* Analytics carries the topic's fixed CODE only (data-code on the
          option) — never the label, the email or the question text. */
@@ -645,7 +648,9 @@
       language: gradForm.querySelector('[name="language"]').value,
       timezone: (gradForm.querySelector('[name="timezone"]').value || '').trim(),
       gender: gradForm.querySelector('[name="gender"]').value,
-      _subject: 'WayToNoor — companion request / طلب رفيق'
+      access_key: W3F_KEY,
+      subject: 'WayToNoor — companion request / طلب رفيق',
+      from_name: 'WayToNoor Companion Form'
     };
     if (btn) btn.disabled = true;
     showGrad(S.gradSending || S.askSending, false);
