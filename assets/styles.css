@@ -707,3 +707,58 @@ fieldset.hy-chunk{display:block}
 .wtn-wa-float svg{width:30px;height:30px;fill:#fff}
 .wtn-wa-float:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:760px){.wtn-wa-float{width:52px;height:52px;bottom:14px;inset-inline-end:14px}}
+
+/* =====================================================================
+   UI/UX Rollout — Charter rule 27 (2026-12-08): unified slim header +
+   rational visual system, mobile-first. CSS-only: no markup, id, link
+   or script was changed, so every page that loads this shared sheet
+   (all 300 site pages) gets the same header/system automatically.
+   The floating WhatsApp / live-chat block above is deliberately NOT
+   redeclared or altered here; only .back-to-top moves up so the two
+   fixed controls no longer occupy the same corner spot.
+   ===================================================================== */
+:root{--muted:#465b57;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--header-h:60px}
+html{scroll-padding-top:72px}
+body{line-height:1.7}
+.site-header{background:rgba(255,255,255,.98);box-shadow:0 1px 12px rgba(15,76,76,.06);backdrop-filter:saturate(1.1)}
+.nav{height:var(--header-h);min-height:var(--header-h);padding-top:0;padding-bottom:0;gap:var(--space-3)}
+.brand{gap:10px;min-width:0}
+.brand-logo{width:40px;height:40px;flex:0 0 40px}
+.brand-text{flex-direction:row;align-items:baseline;gap:8px;line-height:1.1;white-space:nowrap}
+.brand-latin{font-size:1.22rem}
+.brand-ar{font-size:.95rem}
+.brand-tag{display:none}
+.nav-links{gap:2px;flex-wrap:nowrap}
+.nav-links a{display:flex;align-items:center;min-height:40px;padding:8px 10px;border-radius:999px;font-size:.94rem;line-height:1.3;white-space:nowrap}
+.nav-links a:hover{background:var(--emerald-light)}
+.nav-links a[aria-current]{background:var(--emerald-light)}
+.nav-actions{gap:8px}
+.lang-switch{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;line-height:1.2;font-size:.92rem}
+.nav-toggle{min-height:44px;padding:8px 14px;line-height:1.2;font-size:.95rem;border-radius:999px}
+/* Unified button system: one height rhythm, one radius, one type size */
+.btn{min-height:48px;padding:12px 22px;display:inline-flex;align-items:center;justify-content:center;line-height:1.25;font-size:1rem;text-align:center}
+.btn-small{min-height:40px;padding:8px 16px;font-size:.92rem}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;line-height:1.25}
+.hero{padding:56px 0 48px}
+.section{padding:48px 0}
+.hy-progress{top:var(--header-h)}
+.back-to-top{bottom:88px}
+@media(max-width:760px){
+  :root{--header-h:56px}
+  html{scroll-padding-top:64px}
+  .nav{height:var(--header-h);min-height:var(--header-h);gap:8px}
+  .brand{gap:8px}
+  .brand-logo{width:34px;height:34px;flex:0 0 34px}
+  .brand-latin{font-size:1.02rem}
+  .brand-ar{font-size:.8rem}
+  .brand-text{gap:6px}
+  .lang-switch{min-height:40px;padding:6px 10px;font-size:.84rem}
+  .nav-toggle{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;font-size:.9rem}
+  .nav-links{flex-direction:column;flex-wrap:nowrap;gap:2px;padding:10px 16px 14px}
+  .nav-links a{min-height:48px;padding:10px 8px;font-size:1rem;border-radius:10px}
+  .hero{padding:36px 0 32px}
+  .hero p{font-size:1.05rem}
+  .section{padding:36px 0}
+  .back-to-top{bottom:82px}
+}
+@media(prefers-reduced-motion:reduce){.nav-links a,.btn,.chip{transition:none}}
