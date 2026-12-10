@@ -3,25 +3,25 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>
 <title>Site Search — WayToNoor</title>
-<meta name="description" content="Live help at set times: four days a week, in Arabic and English, where the project team answers your questions about Islam and your first steps as a new Muslim.">
-<link rel="canonical" href="https://waytonoor.com/en/ask.html">
-<link rel="alternate" hreflang="ar" href="https://waytonoor.com/ask.html">
-<link rel="alternate" hreflang="en" href="https://waytonoor.com/en/ask.html">
-<link rel="alternate" hreflang="x-default" href="https://waytonoor.com/ask.html">
+<meta name="description" content="Search WayToNoor units, lessons, surahs and doorways — instant search that runs on your device and sends nothing to any server.">
+<link rel="canonical" href="https://waytonoor.com/en/search.html">
+<link rel="alternate" hreflang="ar" href="https://waytonoor.com/search.html">
+<link rel="alternate" hreflang="en" href="https://waytonoor.com/en/search.html">
+<link rel="alternate" hreflang="x-default" href="https://waytonoor.com/search.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WayToNoor">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_AR">
-<meta property="og:title" content="Ask a Human — Scheduled Live Help — WayToNoor">
-<meta property="og:description" content="Live help at set times: four days a week, in Arabic and English, where the project team answers your questions about Islam and your first steps as a new Muslim.">
-<meta property="og:url" content="https://waytonoor.com/en/ask.html">
+<meta property="og:title" content="Site Search — WayToNoor">
+<meta property="og:description" content="Search WayToNoor units, lessons, surahs and doorways — instant search that runs on your device and sends nothing to any server.">
+<meta property="og:url" content="https://waytonoor.com/en/search.html">
 <meta property="og:image" content="https://waytonoor.com/assets/brand/og-share-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WayToNoor — طريق النور">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ask a Human — Scheduled Live Help — WayToNoor">
-<meta name="twitter:description" content="Live help at set times: four days a week, in Arabic and English, where the project team answers your questions about Islam and your first steps as a new Muslim.">
+<meta name="twitter:title" content="Site Search — WayToNoor">
+<meta name="twitter:description" content="Search WayToNoor units, lessons, surahs and doorways — instant search that runs on your device and sends nothing to any server.">
 <meta name="twitter:image" content="https://waytonoor.com/assets/brand/og-share-1200x630.png">
 <meta name="twitter:image:alt" content="WayToNoor — طريق النور">
 <!-- Google tag (gtag.js) — internal visitor statistics only -->
@@ -37,7 +37,8 @@ gtag('config', 'G-7J2SVC88R6', {'anonymize_ip': true, 'allow_ad_personalization_
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png"></head>
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png"><style>.lock-badge{display:inline-block;padding:1px 10px;border-radius:999px;background:#f3e2c7;color:#7a5410;font-size:.82rem;font-weight:700;vertical-align:middle}</style>
+</head>
 <body>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="../en/index.html"><img class="brand-logo" src="../assets/brand/badge-header.png" alt="" aria-hidden="true">
@@ -46,7 +47,7 @@ gtag('config', 'G-7J2SVC88R6', {'anonymize_ip': true, 'allow_ad_personalization_
 <span class="brand-tag">Your way to the Light of Islam — with a companion for your first steps.</span></span></a>
 <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button>
 <nav aria-label="main"><ul class="nav-links" id="main-nav"><li><a href="../en/index.html">Home</a></li><li><a href="../en/units/index.html">Discover Islam</a></li><li><a href="../en/journey/index.html">Your First 30 Days</a></li><li><a href="../en/mushaf/index.html">Mushaf</a></li><li><a href="../en/doorways/index.html">Doorways</a></li><li><a href="../en/ask.html">Ask a Human</a></li><li><a href="../en/community.html">Community</a></li><li><a href="../en/about.html">About</a></li></ul></nav>
-<div class="nav-actions"><a class="lang-switch" href="../ask.html">العربية</a></div>
+<div class="nav-actions"><a class="lang-switch" href="../search.html">العربية</a></div>
 </div></header>
 <main>
 <section class="hy-night hy-pagehead"><div class="container"><h1>Search WayToNoor</h1><p>Search the units, lessons, surahs and doors — search runs on your device and sends nothing to any server.</p></div></section>
@@ -79,6 +80,25 @@ gtag('config', 'G-7J2SVC88R6', {'anonymize_ip': true, 'allow_ad_personalization_
     note.textContent='';
     var q=new URLSearchParams(location.search).get('q'); if(q){inp.value=q; run();}
   }).catch(function(){ note.textContent = LANG.indexOf('en')===0 ? 'Search index could not be loaded.' : 'تعذّر تحميل فهرس البحث.'; });
+  function isLocked(u){
+    var m=u.match(/journey\/level-(\d+)\.html$/);
+    if(!m) return false;
+    var n=parseInt(m[1],10);
+    if(n<=1) return false;
+    try{
+      var st=JSON.parse(localStorage.getItem('wtn.progress.v1'))||{};
+      var pd=JSON.parse(document.getElementById('page-data').textContent);
+      var info=(pd.levels||[]).filter(function(l){return l.n===n-1;})[0];
+      if(!info) return true;
+      var sum=0;
+      for(var i=1;i<=info.lessons;i++){
+        var ls=(st.lessons||{})[(n-1)+'-'+i];
+        if(!ls||!ls.practice||ls.best===null||ls.best===undefined) return true;
+        sum+=ls.best;
+      }
+      return (sum/info.lessons)<80;
+    }catch(e){ return true; }
+  }
   function run(){
     var q=norm(inp.value); out.innerHTML='';
     if(!IDX||q.length<2) return;
@@ -90,10 +110,17 @@ gtag('config', 'G-7J2SVC88R6', {'anonymize_ip': true, 'allow_ad_personalization_
     });
     hits.sort(function(a,b){return b.score-a.score;});
     hits.slice(0,30).forEach(function(hit){
-      var a=document.createElement('a'); a.className='card result-card'; a.href=hit.e.u;
+      var a=document.createElement('a'); a.className='card result-card';
+      a.href=(LANG.indexOf('en')===0 && hit.e.u.indexOf('en/')===0) ? '../'+hit.e.u : hit.e.u;
       var t=document.createElement('strong'); t.textContent=hit.e.t;
+      a.appendChild(t);
+      if(isLocked(hit.e.u)){
+        var b=document.createElement('span'); b.className='lock-badge';
+        b.textContent=LANG.indexOf('en')===0 ? 'Locked' : 'مقفلة';
+        a.appendChild(document.createTextNode(' ')); a.appendChild(b);
+      }
       var s=document.createElement('p'); s.textContent=hit.e.s;
-      a.appendChild(t); a.appendChild(s); out.appendChild(a);
+      a.appendChild(s); out.appendChild(a);
     });
     if(!hits.length){ var p=document.createElement('p'); p.className='muted';
       p.textContent = LANG.indexOf('en')===0 ? 'No results — try different words.' : 'لا نتائج — جرّب كلمات أخرى.';
