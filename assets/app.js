@@ -228,6 +228,20 @@
     });
   }
 
+  /* Shuffle display order of quiz options on every render (owner-approved
+     2026-12-11): authored correct answers cluster at position 2, so the
+     order shown must not be guessable. The input value stays the ORIGINAL
+     option index, so scoring and saved answers are unchanged. */
+  function shuffledOptionOrder(n) {
+    var order = [];
+    for (var i = 0; i < n; i++) order.push(i);
+    for (var k = order.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = order[k]; order[k] = order[j]; order[j] = t;
+    }
+    return order;
+  }
+
   /* ---------- unit quizzes: instant feedback, no grades ---------- */
   function renderUnitQuiz(box, quiz) {
     var st = store();
@@ -239,7 +253,7 @@
       var block = document.createElement('div'); block.className = 'q-block';
       var qt = document.createElement('div'); qt.className = 'q-text'; qt.textContent = (qi + 1) + '. ' + q.q; block.appendChild(qt);
       var fb = document.createElement('div'); fb.className = 'feedback';
-      q.options.forEach(function (opt, oi) {
+      shuffledOptionOrder(q.options.length).forEach(function (oi) { var opt = q.options[oi];
         var lab = document.createElement('label'); lab.className = 'opt';
         var inp = document.createElement('input'); inp.type = 'radio'; inp.name = quiz.id + '-q' + qi; inp.value = oi;
         var span = document.createElement('span'); span.textContent = opt;
@@ -269,10 +283,11 @@
             });
             unitMaybeComplete();
           }
-          block.querySelectorAll('label.opt').forEach(function (l, li) {
+          block.querySelectorAll('label.opt').forEach(function (l) {
+            var v = parseInt(l.querySelector('input').value, 10);
             l.querySelector('input').disabled = true;
-            if (li === q.correct) l.classList.add('correct');
-            if (li === oi && oi !== q.correct) l.classList.add('wrong');
+            if (v === q.correct) l.classList.add('correct');
+            if (v === oi && oi !== q.correct) l.classList.add('wrong');
           });
           fb.textContent = (oi === q.correct ? '✓ ' : '✗ ') + (q.feedback || '');
           fb.classList.add('show');
@@ -299,7 +314,7 @@
     quiz.questions.forEach(function (q, qi) {
       var block = document.createElement('div'); block.className = 'q-block';
       var qt = document.createElement('div'); qt.className = 'q-text'; qt.textContent = (qi + 1) + '. ' + q.q; block.appendChild(qt);
-      q.options.forEach(function (opt, oi) {
+      shuffledOptionOrder(q.options.length).forEach(function (oi) { var opt = q.options[oi];
         var lab = document.createElement('label'); lab.className = 'opt';
         var inp = document.createElement('input'); inp.type = 'radio'; inp.name = quiz.id + '-q' + qi; inp.value = oi;
         var span = document.createElement('span'); span.textContent = opt;
@@ -362,10 +377,11 @@
         var block = form.children[qi];
         var fb = block.querySelector('.feedback');
         var chosen = sel ? parseInt(sel.value, 10) : -1;
-        block.querySelectorAll('label.opt').forEach(function (l, li) {
+        block.querySelectorAll('label.opt').forEach(function (l) {
+          var v = parseInt(l.querySelector('input').value, 10);
           l.querySelector('input').disabled = true;
-          if (li === q.correct) l.classList.add('correct');
-          if (li === chosen && chosen !== q.correct) l.classList.add('wrong');
+          if (v === q.correct) l.classList.add('correct');
+          if (v === chosen && chosen !== q.correct) l.classList.add('wrong');
         });
         if (chosen === q.correct) { correctCount++; }
         else { missed.push({ n: qi + 1, note: q.feedback || '' }); }
@@ -1341,6 +1357,20 @@
     document.dispatchEvent(new CustomEvent('wtn:progress'));
   }
 
+  /* Shuffle display order of quiz options on every render (owner-approved
+     2026-12-11): authored correct answers cluster at position 2, so the
+     order shown must not be guessable. The input value stays the ORIGINAL
+     option index, so scoring and saved answers are unchanged. */
+  function shuffledOptionOrder(n) {
+    var order = [];
+    for (var i = 0; i < n; i++) order.push(i);
+    for (var k = order.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = order[k]; order[k] = order[j]; order[j] = t;
+    }
+    return order;
+  }
+
   /* ---------- mid-lesson / mid-text micro-checks ---------- */
   document.querySelectorAll('[data-micro]').forEach(function (box) {
     var qid = box.getAttribute('data-micro');
@@ -1359,7 +1389,7 @@
     qt.textContent = q.q;
     block.appendChild(qt);
     var fb = document.createElement('div'); fb.className = 'feedback';
-    q.options.forEach(function (opt, oi) {
+    shuffledOptionOrder(q.options.length).forEach(function (oi) { var opt = q.options[oi];
       var lab = document.createElement('label'); lab.className = 'opt';
       var inp = document.createElement('input');
       inp.type = 'radio'; inp.name = 'micro-' + key; inp.value = oi;
@@ -1375,10 +1405,11 @@
         var st = load(); st.micro = st.micro || {};
         st.micro[key] = oi; save(st);
         if (window.wtnUnitStart) window.wtnUnitStart();
-        block.querySelectorAll('label.opt').forEach(function (l, li) {
+        block.querySelectorAll('label.opt').forEach(function (l) {
+          var v = parseInt(l.querySelector('input').value, 10);
           l.querySelector('input').disabled = true;
-          if (li === q.correct) l.classList.add('correct');
-          if (li === oi && oi !== q.correct) l.classList.add('wrong');
+          if (v === q.correct) l.classList.add('correct');
+          if (v === oi && oi !== q.correct) l.classList.add('wrong');
         });
         fb.textContent = (oi === q.correct ? '✓ ' : '✗ ') + (q.feedback || '');
         fb.classList.add('show');
