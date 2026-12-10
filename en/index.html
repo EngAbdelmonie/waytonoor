@@ -41,7 +41,49 @@ gtag('config', 'G-7J2SVC88R6', {'anonymize_ip': true, 'allow_ad_personalization_
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0f4c4c">
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){});});}</script></head>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){});});}</script><style>
+/* ===== home v2 first screen (prototype direction approved 2026-12-11) ===== */
+.hn-more-wrap{position:relative}
+.hn-more-menu{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(15,76,76,.16);padding:8px;min-width:220px;z-index:60;list-style:none;margin:0}
+.hn-more-menu.open{display:block}
+.hn-more-menu a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.hn-more-menu a:hover{background:var(--emerald-light)}
+.hn-hero{background:linear-gradient(135deg,var(--teal),var(--emerald) 60%,#0e5f52);color:#fff;padding:52px 0 64px;position:relative;overflow:hidden}
+.hn-hero::after{content:"";position:absolute;width:400px;height:400px;border:56px solid rgba(255,255,255,.08);border-radius:50%;inset-inline-end:-130px;top:-140px;pointer-events:none}
+.hn-hero h1{font-size:clamp(1.8rem,4.6vw,2.85rem);line-height:1.4;margin:0 0 12px;max-width:780px;position:relative;z-index:1;color:#fff}
+.hn-hero .hn-sub{font-size:1.12rem;max-width:660px;margin:0;opacity:.95;position:relative;z-index:1}
+.hn-trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative;z-index:1}
+.hn-trust span{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 13px;font-size:.88rem;font-weight:600}
+.hn-gates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:-34px auto 0;position:relative;z-index:2}
+.hn-gate{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);box-shadow:0 12px 30px rgba(15,76,76,.10);display:block}
+.hn-gate:hover{border-color:var(--emerald)}
+.hn-gate h2{color:var(--teal);font-size:1.3rem;margin:0 0 6px;line-height:1.4}
+.hn-gate p{margin:0 0 12px;color:var(--muted)}
+.hn-gate .hn-go{color:var(--emerald);font-weight:800}
+.hn-resume{margin:26px auto 0;background:var(--sand);border:1px solid var(--sand-dark);border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.hn-resume[hidden]{display:none}
+.hn-resume strong{color:var(--teal)}
+.hn-resume a{background:var(--teal);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:9px 20px;min-height:44px;display:inline-flex;align-items:center}
+.hn-start{padding:38px 0 4px}
+.hn-start h2{color:var(--teal);font-size:1.55rem;margin:0 0 14px}
+.hn-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hn-card{border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink);background:#fff;display:block}
+.hn-card:hover{border-color:var(--emerald)}
+.hn-card .hn-tag{display:inline-block;background:var(--emerald-light);color:var(--teal);border-radius:999px;padding:1px 11px;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.hn-card h3{margin:0 0 4px;font-size:1.05rem;color:var(--teal)}
+.hn-card p{margin:0;color:var(--muted);font-size:.94rem}
+.hn-human{position:fixed;bottom:18px;inset-inline-start:18px;z-index:998;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 20px;box-shadow:0 14px 32px rgba(15,76,76,.35);display:flex;align-items:center;gap:9px;min-height:52px}
+.hn-human .hn-dot{width:10px;height:10px;border-radius:50%;background:#7ee2b8;flex:0 0 10px}
+.hn-human small{display:block;font-weight:600;font-size:.74rem;opacity:.88;line-height:1.3}
+.mini-ladder .step{min-width:0}.mini-ladder .lbl{overflow-wrap:break-word}
+@media(max-width:1100px){
+ .hn-more-menu{position:static;box-shadow:none;border:0;padding:0 0 4px 12px;display:block;min-width:0}
+ .hn-more-menu a{min-height:48px;font-size:1rem;border-radius:10px;padding:10px 8px}
+}
+@media(max-width:900px){.hn-gates{grid-template-columns:1fr}.hn-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hn-cards{grid-template-columns:1fr}.hn-hero{padding:38px 0 58px}.hn-human{bottom:14px;inset-inline-start:14px;padding:9px 16px}.hn-human small{display:none}}
+</style>
+</head>
 <body>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="../en/index.html"><img class="brand-logo" src="../assets/brand/badge-header.png" alt="" aria-hidden="true">
@@ -49,21 +91,30 @@ gtag('config', 'G-7J2SVC88R6', {'anonymize_ip': true, 'allow_ad_personalization_
 
 <span class="brand-tag">Your way to the Light of Islam — with a companion for your first steps.</span></span></a>
 <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button>
-<nav aria-label="main"><ul class="nav-links" id="main-nav"><li><a href="../en/index.html">Home</a></li><li><a href="../en/units/index.html">Discover Islam</a></li><li><a href="../en/journey/index.html">Your First 30 Days</a></li><li><a href="../en/mushaf/index.html">Mushaf</a></li><li><a href="../en/doorways/index.html">Doorways</a></li><li><a href="../en/ask.html">Ask a Human</a></li><li><a href="../en/community.html">Community</a></li><li><a href="../en/about.html">About</a></li></ul></nav>
+<nav aria-label="main"><ul class="nav-links" id="main-nav"><li><a href="../en/units/index.html">Discover Islam</a></li><li><a href="../en/journey/index.html">Your First 30 Days</a></li><li><a href="../en/mushaf/index.html">The Mushaf</a></li><li><a href="videos.html">Video Library</a></li><li class="hn-more-wrap"><a href="#" id="hn-more-btn" aria-expanded="false" aria-haspopup="true">More ▾</a><ul class="hn-more-menu" id="hn-more-menu"><li><a href="../en/doorways/index.html">Doorways by Background</a></li><li><a href="play.html" data-nav-games="1">Learning Games</a></li><li><a href="../en/ask.html">Ask a Human</a></li><li><a href="../en/community.html">Community</a></li><li><a href="search.html">Search the Site</a></li><li><a href="../en/about.html">About</a></li></ul></li></ul></nav>
 <div class="nav-actions"><a class="lang-switch" href="../index.html">Arabic</a></div>
 </div></header>
 <main>
 
-<section class="hy-night hy-hero hy-cine"><div class="container"><div class="hy-hero-grid">
-<div>
-<h1><div class="lockup-latin">WayToNoor</div></h1>
-<p class="tagline">Your way to the Light of Islam — with a companion for your first steps.</p>
-<p>A calm, clear doorway to discovering Islam from its trusted sources, and human companionship for the new Muslim through the first thirty days. Start where you are, at your own pace — no account, no pressure.</p>
-<p><a class="btn btn-light" href="units/unit-01.html">Start Discovering Islam</a>
-<a class="btn btn-outline" href="journey/index.html">I am a new Muslim — show me the journey</a></p>
+<section class="hn-hero"><div class="container">
+<h1>Discover Islam from its trusted sources — with a human beside you in your first steps</h1>
+<p class="hn-sub">Choose your door and start now: calm exploration, day-by-day companionship as a new Muslim, or a question answered by a human. Start where you are, at your own pace.</p>
+<div class="hn-trust"><span>Completely free</span><span>Introductory — no fatwas</span><span>No accounts, no ads</span></div>
+</div></section>
+<div class="container">
+<div class="hn-gates">
+<a class="hn-gate" href="../en/units/index.html"><h2>I am exploring Islam</h2><p>12 short units answering the big questions, plus a doorway for your background.</p><span class="hn-go">Start exploring →</span></a>
+<a class="hn-gate" href="../en/journey/index.html"><h2>I am a new Muslim</h2><p>The First 30 Days journey: five levels of lessons, tasks and quizzes, one step a day.</p><span class="hn-go">Start the journey →</span></a>
+<a class="hn-gate" href="../en/ask.html"><h2>I have a question for a human</h2><p>Ask the project team in English or Arabic, and the reply reaches your email.</p><span class="hn-go">Ask now →</span></a>
 </div>
-<figure class="hy-arch rv"><img src="../assets/img/misc-milkyway.jpg" alt="The Milky Way glowing in a desert night sky"><figcaption class="hy-cap hy-add">Photo: The Milky Way over the desert — ESO/P. Horálek, CC BY 4.0, via Wikimedia Commons</figcaption></figure>
-</div></div></section>
+<div class="hn-resume" id="hn-resume" hidden><div><strong>Continue where you left off</strong><br><span id="hn-resume-detail" data-template="Your progress is saved on this device, no account — lessons completed: {lessons} · unit quizzes: {units}"></span></div><a href="../en/journey/index.html">Continue</a></div>
+<section class="hn-start"><h2>Start here</h2><div class="hn-cards">
+<a class="hn-card" href="units/unit-01.html"><span class="hn-tag">Units</span><h3>What Is Islam? And Why Search for the Truth?</h3><p>Unit one of twelve</p></a>
+<a class="hn-card" href="journey/level-1.html"><span class="hn-tag">Journey</span><h3>The Shahada and the First Week</h3><p>Level one · 6 lessons</p></a>
+<a class="hn-card" href="mushaf/001.html"><span class="hn-tag">Mushaf</span><h3>Surah Al-Fatiha</h3><p>Reading, recitation and translation</p></a>
+<a class="hn-card" href="videos.html"><span class="hn-tag">Video</span><h3>Video Library</h3><p>Stories and introductions in seven languages</p></a>
+</div></section>
+</div>
 <div class="hy-stats hy-add"><div class="container"><div class="hy-stat"><b>12</b><span>Twelve Units</span></div><div class="hy-stat"><b>9</b><span>doorways for different backgrounds</span></div><div class="hy-stat"><b>5</b><span>Five rungs</span></div><div class="hy-stat"><b>30</b><span>the first thirty days</span></div></div></div>
 <section class="section"><div class="container"><div class="hy-sec-head"><div class="hy-orn" aria-hidden="true"><span class="hy-dia"></span></div><h2>Where are you coming from? Choose your doorway</h2><p class="muted">Nine doorways for different backgrounds; each one leads you to the unit where your journey through the same single curriculum begins.</p></div>
 <div class="grid"><article class="card hy-door"><svg class="hy-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.5L12 16.2 6.4 19.7 8 13.2 3 9l6.6-.8z"/></svg><h3>The Atheist</h3><p class="q">“His questions, as he asks them:”</p><span class="lead-unit">The unit you start from: 2 — The One Allah: Who Is Allah in Islam?</span><p><a class="btn btn-primary btn-small" href="../en/units/unit-02.html">Begin with this unit</a></p><p><a href="../en/doorways/atheist.html">Read your doorway →</a></p></article><article class="card hy-door"><svg class="hy-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.5L12 16.2 6.4 19.7 8 13.2 3 9l6.6-.8z"/></svg><h3>The Buddhist</h3><p class="q">“"Our path works: I am calmer and more compassionate than I was. Why do I need a god?"”</p><span class="lead-unit">The unit you start from: 3 — Why Did Allah Create Us? The Meaning of Life, Death, and Destiny</span><p><a class="btn btn-primary btn-small" href="../en/units/unit-03.html">Begin with this unit</a></p><p><a href="../en/doorways/buddhist.html">Read your doorway →</a></p></article><article class="card hy-door"><svg class="hy-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.5L12 16.2 6.4 19.7 8 13.2 3 9l6.6-.8z"/></svg><h3>The Hindu</h3><p class="q">“"In our ancient texts we already have it that God is One… so what is new with you?"”</p><span class="lead-unit">The unit you start from: 2 — The One Allah: Who Is Allah in Islam?</span><p><a class="btn btn-primary btn-small" href="../en/units/unit-02.html">Begin with this unit</a></p><p><a href="../en/doorways/hindu.html">Read your doorway →</a></p></article><article class="card hy-door"><svg class="hy-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.5L12 16.2 6.4 19.7 8 13.2 3 9l6.6-.8z"/></svg><h3>The Christian</h3><p class="q">“His questions, as he actually asks them:”</p><span class="lead-unit">The unit you start from: 4 — The Prophets and Messengers: One Chain and One Message</span><p><a class="btn btn-primary btn-small" href="../en/units/unit-04.html">Begin with this unit</a></p><p><a href="../en/doorways/christian.html">Read your doorway →</a></p></article><article class="card hy-door"><svg class="hy-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.5L12 16.2 6.4 19.7 8 13.2 3 9l6.6-.8z"/></svg><h3>The Jewish Seeker</h3><p class="q">“"We are the first monotheists; monotheism was with us two thousand years before Islam. So what do you add?"”</p><span class="lead-unit">The unit you start from: 4 — The Prophets and Messengers: One Chain and One Message</span><p><a class="btn btn-primary btn-small" href="../en/units/unit-04.html">Begin with this unit</a></p><p><a href="../en/doorways/jewish.html">Read your doorway →</a></p></article><article class="card hy-door"><svg class="hy-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.5L12 16.2 6.4 19.7 8 13.2 3 9l6.6-.8z"/></svg><h3>The Seeker from a Traditional Religion</h3><p class="q">“"We have known the Supreme Creator since our fathers; our intermediaries only bring us near to Him"”</p><span class="lead-unit">The unit you start from: 2 — The One Allah: Who Is Allah in Islam?</span><p><a class="btn btn-primary btn-small" href="../en/units/unit-02.html">Begin with this unit</a></p><p><a href="../en/doorways/idol-worshipper.html">Read your doorway →</a></p></article><article class="card hy-door"><svg class="hy-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.5L12 16.2 6.4 19.7 8 13.2 3 9l6.6-.8z"/></svg><h3>The Spiritual but Not Religious</h3><p class="q">“His questions, as he asks them:”</p><span class="lead-unit">The unit you start from: 3 — Why Did Allah Create Us? The Meaning of Life, Death, and Destiny</span><p><a class="btn btn-primary btn-small" href="../en/units/unit-03.html">Begin with this unit</a></p><p><a href="../en/doorways/sbnr.html">Read your doorway →</a></p></article><article class="card hy-door"><svg class="hy-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.5L12 16.2 6.4 19.7 8 13.2 3 9l6.6-.8z"/></svg><h3>Stars, Planets & Astrology (within the SBNR path)</h3><p class="q">“"My horoscope today said something that actually happened… coincidence?"”</p><span class="lead-unit">The unit you start from: 2 — The One Allah: Who Is Allah in Islam?</span><p><a class="btn btn-primary btn-small" href="../en/units/unit-02.html">Begin with this unit</a></p><p><a href="../en/doorways/sbnr.html#stars">Read your doorway →</a></p></article><article class="card hy-door"><svg class="hy-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.5L12 16.2 6.4 19.7 8 13.2 3 9l6.6-.8z"/></svg><h3>The Zoroastrian</h3><p class="q">“"Our religion is the oldest living monotheism; are we not the origin and you the branch?"”</p><span class="lead-unit">The unit you start from: 4 — The Prophets and Messengers: One Chain and One Message</span><p><a class="btn btn-primary btn-small" href="../en/units/unit-04.html">Begin with this unit</a></p><p><a href="../en/doorways/zoroastrian.html">Read your doorway →</a></p></article></div>
@@ -122,4 +173,29 @@ gtag('config', 'G-7J2SVC88R6', {'anonymize_ip': true, 'allow_ad_personalization_
 </div><p class="tagline-mark">WayToNoor — Your way to the Light of Islam — with a companion for your first steps.</p></div></footer>
 <script type="application/json" id="page-data">{"lang": "en", "strings": {"stateLit": "Rung lit ✓", "stateOpen": "Open", "stateLocked": "Locked", "lessonsDone": "{done} of {total} lessons completed", "avgLabel": "Quiz average {avg}%", "checkAnswers": "Check answers", "newAttempt": "New attempt", "bestScore": "Best score: {best}% · Attempts: {attempts}", "reviewTitle": "Review first — before you try again", "reviewBody": "Before you try again: go back to the lesson and read again the parts for the questions below (each question's note shows you where), then press the confirm button here.", "reviewItem": "Question {n}", "reviewConfirm": "I have completed the review", "lessonWord": "Lesson", "notYet": "Not yet", "noScoresYet": "No scores yet", "autoNoteTag": "AUTOMATIC NOTE — NOT FROM A PERSON", "autoNoteBody": "This is only a preview: nobody reads your message now, and it is not sent anywhere; it stays in your browser only. At launch, a trained person will reply to you here himself during the live help times, and you will be able to continue with a companion you know by name, instead of starting again.", "askInvalid": "Please check the required fields: your email and your question.", "askSending": "Sending your question…", "askSent": "Your question has arrived — thank you. The reply will reach you at your email address.", "askError": "Your question could not be sent. Check your connection and try again.", "askPending": "Sending questions starts at launch — nothing was sent.", "hyState": "Status: reading in progress", "hyQuiz": "Quiz: {n} questions with instant feedback", "hyNoGrades": "No grades — just to help you remember", "microTitle": "Quick check", "kpShow": "Show the meaning", "kpHide": "Hide the meaning", "revealShow": "Show", "revealHide": "Hide", "matchTitle": "Matching drill", "matchHint": "Tap a term, then tap its correct meaning.", "matchProgress": "Matched {done} of {total}", "matchDone": "Well done — you matched every term ✓", "matchAgain": "Practice again", "deferredTaskName": "Your First Ramadan Experience", "deferredBadge": "A deferred task — awaiting its season", "deferredIndexNote": "You have one deferred task in Step 3: Your First Ramadan Experience.", "deferredBannerShaban": "Your first Ramadan is near. Your deferred task, Your First Ramadan Experience, is close now. The plan you wrote in this step is ready. Review it with your Companion before the month begins, and prepare your sleep and meal schedules as you learned.", "deferredBannerRamadan": "This is your first Ramadan. Your deferred task is open now. Follow the plan you prepared in this step, and take part in a communal iftar as you planned. Then return to this step and complete the task so the celebration is complete.", "deferredConfirm": "Ramadan has begun where I live", "chainHere": "You are here — continue"}, "levels": [{"n": 1, "title": "\"Your First 30 Days\" — The Ladder to the Light, First Rung: The Testimony of Faith and Your First Week", "lessons": 6, "url": "../en/journey/level-1.html"}, {"n": 2, "title": "\"Your First 30 Days\" — The Ladder to the Light, Second Rung: Wudu and Prayer", "lessons": 7, "url": "../en/journey/level-2.html"}, {"n": 3, "title": "\"Your First 30 Days\" — The Ladder That Leads to the Light, Rung Three: Fasting and Ramadan", "lessons": 6, "url": "../en/journey/level-3.html"}, {"n": 4, "title": "\"Your First 30 Days\" — The Ladder That Leads to the Light, Rung Four: The Qur'an and Arabic", "lessons": 6, "url": "../en/journey/level-4.html"}, {"n": 5, "title": "\"Your First 30 Days\" — The Ladder That Leads to the Light, Fifth Rung: Community and Character", "lessons": 6, "url": "../en/journey/level-5.html"}], "quizzes": [], "unit_quiz_counts": {"1": 5, "2": 7, "3": 7, "4": 6, "5": 7, "6": 6, "7": 6, "8": 5, "9": 5, "10": 7, "11": 5, "12": 6}}</script>
 <script src="../assets/app.js"></script>
+<a class="hn-human" href="../en/ask.html"><span class="hn-dot"></span><span>Ask a Human<small>We reply to your email on working days</small></span></a>
+
+<script>
+(function(){
+ var mb=document.getElementById('hn-more-btn'),mm=document.getElementById('hn-more-menu');
+ if(mb&&mm){
+  mb.addEventListener('click',function(e){e.preventDefault();var o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});
+  document.addEventListener('click',function(e){if(!mm.contains(e.target)&&e.target!==mb){mm.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){mm.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
+ }
+ var bar=document.getElementById('hn-resume');
+ if(bar){
+  try{
+   var st=JSON.parse(localStorage.getItem('wtn.progress.v1')||'{}');
+   var lessons=0,k;for(k in (st.lessons||{})){if(st.lessons[k]&&st.lessons[k].best!=null)lessons++;}
+   var units=0;for(k in (st.unitQuiz||{})){var a=(st.unitQuiz[k]||{}).answers||{};if(Object.keys(a).length)units++;}
+   if(lessons+units>0){
+    var el=document.getElementById('hn-resume-detail');
+    if(el){el.textContent=el.getAttribute('data-template').replace('{lessons}',lessons).replace('{units}',units);}
+    bar.hidden=false;
+   }
+  }catch(e){}
+ }
+})();
+</script>
 </body></html>
