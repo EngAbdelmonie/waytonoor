@@ -104,6 +104,27 @@
   }
   function store() { var st = load(); st.lessons = st.lessons || {}; st.unitQuiz = st.unitQuiz || {}; st.checklist = st.checklist || {}; st.deferred3 = st.deferred3 || { registered: false, confirmed: false, done: false, note: '' }; return st; }
 
+  /* ---------- games in main nav (phase-0 fix, 2026-12-10) ----------
+     Injected here so one file carries it to every page; the href
+     prefix is borrowed from the existing Ask link so depth and
+     language stay correct. Sits before Ask a Human. */
+  (function () {
+    var nav = document.querySelector('.nav-links');
+    if (!nav || nav.querySelector('[data-nav-games]')) return;
+    var ask = nav.querySelector('a[href$="ask.html"]');
+    if (!ask) return;
+    var prefix = ask.getAttribute('href').replace(/ask\.html$/, '');
+    var isEn = (document.documentElement.lang || '').indexOf('en') === 0;
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.setAttribute('data-nav-games', '1');
+    a.href = prefix + 'play.html';
+    a.textContent = isEn ? 'Games' : 'الألعاب';
+    if (/(^|\/)play\.html$/.test(window.location.pathname)) a.setAttribute('aria-current', 'page');
+    li.appendChild(a);
+    nav.insertBefore(li, ask.parentNode);
+  })();
+
   /* ---------- mobile nav ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
