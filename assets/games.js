@@ -359,7 +359,7 @@
         var it = items[i];
         sent.innerHTML = "";
         sent.appendChild(document.createTextNode(it.pre + " "));
-        var blank = h("span", "g-blank", "؟؟؟");
+        var blank = h("span", "g-blank", ctx.lang === "ar" ? "؟؟؟" : "???");
         sent.appendChild(blank);
         sent.appendChild(document.createTextNode(" " + it.post));
         chips.innerHTML = "";
@@ -734,7 +734,7 @@
       function setDef() {
         def.innerHTML = "";
         def.appendChild(document.createTextNode(defs[di].g + "  ←  "));
-        def.appendChild(h("span", "slot", "؟"));
+        def.appendChild(h("span", "slot", ctx.lang === "ar" ? "؟" : "?"));
         status();
       }
       function spawn(forceCorrect) {

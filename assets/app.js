@@ -616,7 +616,7 @@
         topic: askForm.querySelector('[name="topic"]').value,
         question: question,
         access_key: W3F_KEY,
-        subject: 'WayToNoor — new question / سؤال جديد',
+        subject: PD.lang === 'ar' ? 'WayToNoor — new question / سؤال جديد' : 'WayToNoor — new question',
         from_name: 'WayToNoor Ask Form'
       };
       /* Analytics carries the topic's fixed CODE only (data-code on the
@@ -670,7 +670,7 @@
       timezone: (gradForm.querySelector('[name="timezone"]').value || '').trim(),
       gender: gradForm.querySelector('[name="gender"]').value,
       access_key: W3F_KEY,
-      subject: 'WayToNoor — companion request / طلب رفيق',
+      subject: PD.lang === 'ar' ? 'WayToNoor — companion request / طلب رفيق' : 'WayToNoor — companion request',
       from_name: 'WayToNoor Companion Form'
     };
     if (btn) btn.disabled = true;
