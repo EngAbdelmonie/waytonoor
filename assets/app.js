@@ -647,7 +647,10 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function (r) {
-        if (!r.ok) throw new Error('send failed');
+        return r.json().catch(function () { return null; }).then(function (data) {
+          if (!r.ok || !data || data.success !== true) throw new Error('send failed');
+        });
+      }).then(function () {
         askForm.reset();
         showAskStatus(S.askSent, false);
         track('ask_submit', { topic: topicCode });
@@ -696,7 +699,10 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) {
-      if (!r.ok) throw new Error('send failed');
+      return r.json().catch(function () { return null; }).then(function (data) {
+        if (!r.ok || !data || data.success !== true) throw new Error('send failed');
+      });
+    }).then(function () {
       if (status) status.style.display = 'none';
       if (done) done.style.display = '';
       gradForm.querySelectorAll('input,select,textarea,button').forEach(function (el) { el.disabled = true; });
