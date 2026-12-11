@@ -125,6 +125,38 @@
     nav.insertBefore(li, ask.parentNode);
   })();
 
+  /* ---------- five legal documents in footer (owner-approved 2026-12-11) ----------
+     Injected here so one file carries it to every page; the href prefix is
+     borrowed from the existing Privacy link so depth and language stay
+     correct. Arabic text is binding; English pages are summaries. */
+  (function () {
+    var box = document.querySelector('.legal-links');
+    if (!box || box.querySelector('[data-legal-all]')) return;
+    var first = box.querySelector('a[href$="privacy.html"]');
+    if (!first) return;
+    var prefix = first.getAttribute('href').replace(/privacy\.html$/, '');
+    var isEn = (document.documentElement.lang || '').indexOf('en') === 0;
+    var docs = isEn
+      ? [['terms.html', 'Terms of Use'], ['privacy.html', 'Privacy Policy'],
+         ['disclaimer.html', 'Content Disclaimer'], ['ip-policy.html', 'Intellectual Property'],
+         ['contact-policy.html', 'Messages & Contact']]
+      : [['terms.html', 'شروط الاستخدام'], ['privacy.html', 'سياسة الخصوصية'],
+         ['disclaimer.html', 'إخلاء مسؤولية المحتوى'], ['ip-policy.html', 'الملكية الفكرية'],
+         ['contact-policy.html', 'الرسائل والتواصل']];
+    box.textContent = '';
+    docs.forEach(function (d, i) {
+      if (i) box.appendChild(document.createTextNode(' · '));
+      var a = document.createElement('a');
+      a.href = prefix + d[0];
+      a.textContent = d[1];
+      if (i === 0) a.setAttribute('data-legal-all', '1');
+      if (new RegExp('(^|\\/)' + d[0].replace('.', '\\.') + '$').test(window.location.pathname)) {
+        a.setAttribute('aria-current', 'page');
+      }
+      box.appendChild(a);
+    });
+  })();
+
   /* ---------- mobile nav ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
