@@ -1,5 +1,6 @@
-/* WayToNoor service worker — v2 (network-first for code so fixes reach returning visitors) */
-var CACHE = 'waytonoor-v8';
+/* WayToNoor service worker — v9 (network-first for code AND data so fixes and
+   content updates reach returning visitors; only successful responses cached) */
+var CACHE = 'waytonoor-v9';
 var CORE = ['./', './index.html', './en/index.html', './about.html', './ask.html', './community.html', './play.html', './privacy.html', './terms.html', './assets/styles.css', './assets/app.js', './manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
@@ -10,14 +11,20 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('message', function (e) { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
+function cacheIfOk(req, res) {
+  /* never store error/opaque responses: a cached 404 would stick forever */
+  if (res && res.ok) {
+    var copy = res.clone();
+    caches.open(CACHE).then(function (c) { c.put(req, copy); });
+  }
+  return res;
+}
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      return res;
+      return cacheIfOk(req, res);
     }).catch(function () {
       return caches.match(req).then(function (m) {
         if (m) return m;
@@ -26,21 +33,18 @@ self.addEventListener('fetch', function (e) {
     }));
     return;
   }
-  var isCode = /\.(css|js)(\?|$)/.test(req.url);
-  if (isCode) {
-    /* network-first: code updates must never be frozen by an old cache */
+  var isCodeOrData = /\.(css|js|json)(\?|$)/.test(req.url);
+  if (isCodeOrData) {
+    /* network-first: code and data (search index, games data) must never be
+       frozen by an old cache; cache is the offline fallback only */
     e.respondWith(fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      return res;
+      return cacheIfOk(req, res);
     }).catch(function () { return caches.match(req); }));
     return;
   }
   e.respondWith(caches.match(req).then(function (m) {
     return m || fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      return res;
+      return cacheIfOk(req, res);
     });
   }));
 });
