@@ -74,7 +74,7 @@ gtag('config', 'G-7J2SVC88R6', {'anonymize_ip': true, 'allow_ad_personalization_
   var IDX=null, LANG=document.documentElement.lang||'ar';
   function norm(s){return (s||'').toLowerCase()
     .replace(/[\u064B-\u0652\u0670]/g,'')
-    .replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[إأآٱا]/g,'ا').replace(/['\u2019\u02BC`]/g,'').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
     .replace(/\s+/g,' ').trim();}
   fetch(INDEX_URL).then(function(r){return r.json();}).then(function(d){
     IDX=d.filter(function(e){return LANG.indexOf('en')===0? e.en : !e.en;});
