@@ -157,6 +157,21 @@
     });
   })();
 
+
+  /* ---------- Snapchat link in footer (verified @waytonoor, 2026-12-14) ---------- */
+  (function () {
+    var box = document.querySelector('.legal-links');
+    if (!box || box.querySelector('[data-snap]')) return;
+    var isEn = (document.documentElement.lang || '').indexOf('en') === 0;
+    box.appendChild(document.createTextNode(' · '));
+    var a = document.createElement('a');
+    a.href = 'https://www.snapchat.com/@waytonoor';
+    a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('data-snap', '1');
+    a.textContent = isEn ? 'Snapchat' : 'سناب شات';
+    box.appendChild(a);
+  })();
+
   /* ---------- mobile nav ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
