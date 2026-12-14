@@ -170,6 +170,13 @@
     a.setAttribute('data-snap', '1');
     a.textContent = isEn ? 'Snapchat' : 'سناب شات';
     box.appendChild(a);
+    box.appendChild(document.createTextNode(' · '));
+    var y = document.createElement('a');
+    y.href = 'https://www.youtube.com/@WayToNoorOfficial';
+    y.target = '_blank'; y.rel = 'noopener';
+    y.setAttribute('data-yt', '1');
+    y.textContent = isEn ? 'YouTube' : 'يوتيوب';
+    box.appendChild(y);
   })();
 
   /* ---------- mobile nav ---------- */
