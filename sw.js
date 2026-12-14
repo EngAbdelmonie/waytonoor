@@ -1,6 +1,6 @@
 /* WayToNoor service worker — v9 (network-first for code AND data so fixes and
    content updates reach returning visitors; only successful responses cached) */
-var CACHE = 'waytonoor-v11';
+var CACHE = 'waytonoor-v12';
 var CORE = ['./', './index.html', './en/index.html', './about.html', './ask.html', './community.html', './play.html', './privacy.html', './terms.html', './assets/styles.css', './assets/app.js', './manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
