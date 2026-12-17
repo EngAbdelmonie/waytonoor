@@ -220,6 +220,33 @@
       }
       box.appendChild(a);
     });
+    /* Preserve the static footer links the rebuild above would wipe:
+       Thiqa cross-link, source-tagged WhatsApp, cookie settings
+       (owner orders 2026-12-17). Added here, after the clear, so each
+       appears exactly once; the cookie IIFE's earlier append is the
+       fallback for pages where this rebuild does not run. */
+    function footLink(href, label, attr, val) {
+      box.appendChild(document.createTextNode(' · '));
+      var a = document.createElement('a');
+      a.href = href; a.textContent = label;
+      a.setAttribute(attr, val);
+      box.appendChild(a);
+      return a;
+    }
+    var thiqa = footLink('https://thiqaacademy.com/?utm_source=waytonoor&utm_medium=footer',
+      isEn ? "Thiqa Academy \u2014 Qur'an & Arabic" : 'أكاديمية ثقة لتعليم القرآن والعربية',
+      'data-thiqa-footer', '1');
+    thiqa.target = '_blank'; thiqa.rel = 'noopener';
+    var waText = isEn ? 'I came from the WayToNoor website \u2014 Hello, I have a question'
+                      : 'أنا جاي من موقع طريق النور \u2014 السلام عليكم، عندي سؤال';
+    var wa = footLink('https://wa.me/201156307605?text=' + encodeURIComponent(waText),
+      isEn ? 'Message us on WhatsApp' : 'راسلنا على واتساب', 'data-wa', 'footer');
+    wa.target = '_blank'; wa.rel = 'noopener';
+    var cs = footLink('#', isEn ? 'Cookie settings' : 'إعدادات الكوكيز',
+      'data-cookie-settings', '1');
+    cs.onclick = function () {
+      return window.openCookieSettings ? window.openCookieSettings() : false;
+    };
   })();
 
 
