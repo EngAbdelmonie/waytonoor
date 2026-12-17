@@ -840,8 +840,8 @@
     var lang = (PD.lang || 'ar');
     if (!document.querySelector('.wtn-wa-float')) {
       var waText = lang === 'ar'
-        ? 'السلام عليكم، عندي سؤال عن طريق النور (WayToNoor)'
-        : 'Hello, I have a question about WayToNoor';
+        ? 'أنا جاي من موقع طريق النور — السلام عليكم، عندي سؤال'
+        : 'I came from the WayToNoor website — Hello, I have a question';
       var a = document.createElement('a');
       a.className = 'wtn-wa-float';
       a.href = 'https://wa.me/201156307605?text=' + encodeURIComponent(waText);
