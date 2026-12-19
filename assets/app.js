@@ -233,7 +233,7 @@
       box.appendChild(a);
       return a;
     }
-    var thiqa = footLink('https://thiqaacademy.com/?utm_source=waytonoor&utm_medium=footer',
+    var thiqa = footLink('https://thiqaacademy.com/online-quran-classes?utm_source=waytonoor&utm_medium=referral',
       isEn ? "Thiqa Academy \u2014 Qur'an & Arabic" : 'أكاديمية ثقة لتعليم القرآن والعربية',
       'data-thiqa-footer', '1');
     thiqa.target = '_blank'; thiqa.rel = 'noopener';
