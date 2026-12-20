@@ -100,7 +100,7 @@ if(state.split){var base=Math.floor(c.pages/5),rem=c.pages%5;prayers.forEach(fun
 var done=state.done.length;
 grid.querySelectorAll('.juz').forEach(function(b){var on=state.done.indexOf(+b.dataset.juz)>=0;b.setAttribute('aria-pressed',on?'true':'false');b.querySelector('small').textContent=on?'✓ done':'tap when finished';});
 document.getElementById('progressBar').style.width=Math.round(done/TOTAL_JUZ*100)+'%';
-document.getElementById('progressText').textContent=done===0?'No juz finished yet — start with Juz 1.':done===TOTAL_JUZ?'🎉 You finished the Qur'an — may Allah accept it. Start a new khatmah whenever you wish.':'You have finished '+done+' of '+TOTAL_JUZ+' juz ('+Math.round(done/TOTAL_JUZ*100)+'%) — keep going; the most beloved deeds are the most consistent.';
+document.getElementById('progressText').textContent=done===0?'No juz finished yet — start with Juz 1.':done===TOTAL_JUZ?'🎉 You finished the whole Qur’an — may Allah accept it. Start a new khatmah whenever you wish.':'You have finished '+done+' of '+TOTAL_JUZ+' juz ('+Math.round(done/TOTAL_JUZ*100)+'%) — keep going; the most beloved deeds are the most consistent.';
 }
 document.querySelectorAll('#plans button').forEach(function(b){b.addEventListener('click',function(){state.plan=b.dataset.plan;save();render();});});
 document.getElementById('pagesPerDay').addEventListener('input',function(e){state.pages=parseInt(e.target.value,10)||1;save();render();});
