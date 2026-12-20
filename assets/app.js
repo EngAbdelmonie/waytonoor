@@ -746,7 +746,7 @@
 
   /* ---------- ask-a-human: question form (form-to-email endpoint) ---------- */
   var W3F_KEY = '4b1c8e4f-fbc1-4531-9e84-37c950315073';
-  var askForm = document.querySelector('[data-ask-form]');
+  var timeoutMsg = (document.documentElement.lang || '').indexOf('en') === 0 ? 'The request timed out after 15 seconds. Please check your connection and try again.' : 'انتهت مهلة الطلب بعد 15 ثانية. تحقق من اتصالك وحاول مرة أخرى.'; var fetchTimedOut = false; function fetchWithTimeout(url, options) { if (typeof AbortController === 'undefined') return fetch(url, options); var controller = new AbortController(); fetchTimedOut = false; var timer = setTimeout(function () { fetchTimedOut = true; controller.abort(); }, 15000); options.signal = controller.signal; return fetch(url, options).then(function (r) { clearTimeout(timer); return r; }, function (err) { clearTimeout(timer); throw err; }); } var askForm = document.querySelector('[data-ask-form]');
   if (askForm) {
     var askStatus = askForm.querySelector('[data-ask-status]');
     var askBtn = askForm.querySelector('button[type="submit"]');
@@ -788,7 +788,7 @@
       var topicCode = (topicOpt && topicOpt.getAttribute('data-code')) || 'general';
       askBtn.disabled = true;
       showAskStatus(S.askSending, false);
-      fetch(endpoint, {
+      fetchWithTimeout(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
@@ -801,7 +801,7 @@
         showAskStatus(S.askSent, false);
         track('ask_submit', { topic: topicCode });
       }).catch(function () {
-        showAskStatus(S.askError, true);
+        showAskStatus(fetchTimedOut ? timeoutMsg : S.askError, true);
       }).then(function () { askBtn.disabled = false; });
     });
   }
@@ -820,7 +820,7 @@
     var endpoint = gradForm.getAttribute('data-endpoint') || '';
     var gEmail = (gradForm.querySelector('[name="email"]').value || '').trim();
     var gName = (gradForm.querySelector('[name="name"]').value || '').trim();
-    if (!gName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gEmail)) {
+    if (!gName || !gEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gEmail) || !gradForm.querySelector('[name="language"]').value || !gradForm.querySelector('[name="gender"]').value) {
       showGrad(S.gradInvalid || S.askInvalid, true);
       return;
     }
@@ -840,7 +840,7 @@
     };
     if (btn) btn.disabled = true;
     showGrad(S.gradSending || S.askSending, false);
-    fetch(endpoint, {
+    fetchWithTimeout(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
@@ -854,7 +854,7 @@
       gradForm.querySelectorAll('input,select,textarea,button').forEach(function (el) { el.disabled = true; });
       track('companion_request', {});
     }).catch(function () {
-      showGrad(S.gradError || S.askError, true);
+      showGrad(fetchTimedOut ? timeoutMsg : (S.gradError || S.askError), true);
     }).then(function () { if (btn && !done) btn.disabled = false; if (btn && done && done.style.display !== 'none') btn.disabled = true; else if (btn) btn.disabled = false; });
   });
 
