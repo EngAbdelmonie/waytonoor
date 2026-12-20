@@ -250,7 +250,7 @@
       ifr.title=f.getAttribute('aria-label')||'YouTube video';
       ifr.setAttribute('allow','accelerometer; autoplay; encrypted-media; picture-in-picture');
       ifr.setAttribute('allowfullscreen','');
-      f.innerHTML=''; f.appendChild(ifr); f.style.cursor='default';
+      f.innerHTML=''; f.removeAttribute('role');f.removeAttribute('tabindex');f.removeAttribute('aria-label');f.appendChild(ifr); f.style.cursor='default';
     }
     f.addEventListener('click', load);
     f.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); load(); } });
