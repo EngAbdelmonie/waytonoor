@@ -1,7 +1,7 @@
-/* WayToNoor service worker — v9 (network-first for code AND data so fixes and
+/* WayToNoor service worker — v13 (network-first for code AND data so fixes and
    content updates reach returning visitors; only successful responses cached) */
-var CACHE = 'waytonoor-v12';
-var CORE = ['./', './index.html', './en/index.html', './about.html', './ask.html', './community.html', './play.html', './privacy.html', './terms.html', './assets/styles.css', './assets/app.js', './manifest.webmanifest'];
+var CACHE = 'waytonoor-v13';
+var CORE = ['./', './index.html', './en/index.html', './about.html', './ask.html', './community.html', './play.html', './privacy.html', './terms.html', './assets/styles.css', './assets/app.js', './manifest.webmanifest','./search.html','./videos.html','./assets/search-index.json'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });
@@ -26,9 +26,9 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(fetch(req).then(function (res) {
       return cacheIfOk(req, res);
     }).catch(function () {
-      return caches.match(req).then(function (m) {
+      return caches.match(req,{ignoreSearch:true}).then(function (m) {
         if (m) return m;
-        return caches.match(req.url.indexOf('/en/') !== -1 ? './en/index.html' : './index.html');
+        return caches.match(req.url.indexOf('/en/') !== -1 ? './en/index.html' : './index.html',{ignoreSearch:true});
       });
     }));
     return;
@@ -39,10 +39,10 @@ self.addEventListener('fetch', function (e) {
        frozen by an old cache; cache is the offline fallback only */
     e.respondWith(fetch(req).then(function (res) {
       return cacheIfOk(req, res);
-    }).catch(function () { return caches.match(req); }));
+    }).catch(function () { return caches.match(req,{ignoreSearch:true}); }));
     return;
   }
-  e.respondWith(caches.match(req).then(function (m) {
+  e.respondWith(caches.match(req,{ignoreSearch:true}).then(function (m) {
     return m || fetch(req).then(function (res) {
       return cacheIfOk(req, res);
     });
