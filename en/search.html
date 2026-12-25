@@ -104,10 +104,16 @@ gtag('config', 'G-7J2SVC88R6', {'anonymize_ip': true, 'allow_ad_personalization_
     var q=norm(inp.value); out.innerHTML='';
     if(!IDX||q.length<2) return;
     var words=q.split(' '), hits=[];
+    var surahIntent=/(^|\s)(surah|سورة|سوره)(\s|$)/.test(q)||/^\d{1,3}$/.test(q);
+    var typeW={unit:6,door:5,journey:5,video:4,videos:3,page:2,surah:0};
     IDX.forEach(function(e){
-      var h=norm(e.t+' '+e.h), score=0;
-      words.forEach(function(w){ if(h.indexOf(w)!==-1) score+= (norm(e.t).indexOf(w)!==-1?3:1); });
-      if(score>=words.length) hits.push({e:e,score:score});
+      var h=norm(e.t+' '+(e.k||'')+' '+e.h), score=0, matched=0;
+      words.forEach(function(w){ if(h.indexOf(w)!==-1){ matched++;
+        score+= (norm(e.t).indexOf(w)!==-1?3:(norm(e.k||'').indexOf(w)!==-1?2:1)); } });
+      if(matched>=words.length){
+        if(words.length>1 && norm(e.t+' '+(e.k||'')).indexOf(q)!==-1) score+=5;
+        score+= surahIntent ? (e.ty==='surah'?6:0) : (typeW[e.ty]||0);
+        hits.push({e:e,score:score}); }
     });
     hits.sort(function(a,b){return b.score-a.score;});
     hits.slice(0,30).forEach(function(hit){
@@ -123,9 +129,7 @@ gtag('config', 'G-7J2SVC88R6', {'anonymize_ip': true, 'allow_ad_personalization_
       var s=document.createElement('p'); s.textContent=hit.e.s;
       a.appendChild(s); out.appendChild(a);
     });
-    if(!hits.length){ var p=document.createElement('p'); p.className='muted';
-      p.textContent = 'No results — try different words.';
-      out.appendChild(p); }
+    if(!hits.length){ var d=document.createElement('div'); d.innerHTML="<div class=\"card result-card\"><strong>No results here — try different words, or ask a human</strong>\n<p>Our team answers personally in English and Arabic: <a href=\"ask.html\">Ask a Human</a></p>\n<p>For lessons, sermons and recitations from the Two Holy Mosques: <a href=\"https://haramain.prh.gov.sa/\" target=\"_blank\" rel=\"noopener\">Haramain Platform — official external site ↗</a></p></div>"; out.appendChild(d); }
   }
   inp.addEventListener('input', run);
 })();
