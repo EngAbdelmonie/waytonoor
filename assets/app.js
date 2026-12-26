@@ -594,11 +594,16 @@
           var tr = document.createElement('tr');
           var td1 = document.createElement('td'); td1.textContent = S.lessonWord + ' ' + i;
           var td2 = document.createElement('td');
-          td2.innerHTML = (ls.best === null || ls.best === undefined)
-            ? '<span class="no">' + S.notYet + '</span>'
-            : '<span class="ok">' + ls.best + '%</span>';
+          var sp2 = document.createElement('span');
+          var bestNum = (ls.best === null || ls.best === undefined) ? null : Number(ls.best);
+          if (bestNum === null || !isFinite(bestNum)) { sp2.className = 'no'; sp2.textContent = S.notYet; }
+          else { sp2.className = 'ok'; sp2.textContent = Math.max(0, Math.min(100, Math.round(bestNum))) + '%'; }
+          td2.appendChild(sp2);
           var td3 = document.createElement('td');
-          td3.innerHTML = ls.practice ? '<span class="ok">✓</span>' : '<span class="no">' + S.notYet + '</span>';
+          var sp3 = document.createElement('span');
+          sp3.className = ls.practice ? 'ok' : 'no';
+          sp3.textContent = ls.practice ? '✓' : S.notYet;
+          td3.appendChild(sp3);
           tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
           tbody.appendChild(tr);
         }
@@ -916,7 +921,45 @@
           if (!data || typeof data !== 'object') throw new Error('bad file');
           var keys = Object.keys(data).filter(function (k) { return k.indexOf('wtn.') === 0 && typeof data[k] === 'string'; });
           if (!keys.length) throw new Error('no keys');
-          keys.forEach(function (k) { localStorage.setItem(k, data[k]); });
+          keys.forEach(function (k) {
+            var v = data[k];
+            if (k === 'wtn.progress.v1') {
+              var st = JSON.parse(v);
+              if (!st || typeof st !== 'object') throw new Error('bad progress');
+              var lessons = {};
+              Object.keys(st.lessons || {}).forEach(function (lk) {
+                var e = (st.lessons || {})[lk] || {};
+                var b = (e.best === null || e.best === undefined) ? null : Number(e.best);
+                lessons[lk] = {
+                  best: (b === null || !isFinite(b)) ? null : Math.max(0, Math.min(100, Math.round(b))),
+                  attempts: Math.max(0, Math.min(100000, Math.floor(Number(e.attempts) || 0))),
+                  review: !!e.review, practice: !!e.practice,
+                  note: typeof e.note === 'string' ? e.note : ''
+                };
+              });
+              st.lessons = lessons;
+              var uq = {};
+              Object.keys(st.unitQuiz || {}).forEach(function (qk) {
+                var ans = ((st.unitQuiz || {})[qk] || {}).answers || {};
+                var clean = {};
+                Object.keys(ans).forEach(function (ai) {
+                  var av = Number(ans[ai]);
+                  if (isFinite(av)) clean[ai] = Math.max(0, Math.min(100, Math.floor(av)));
+                });
+                uq[qk] = { answers: clean };
+              });
+              st.unitQuiz = uq;
+              var cl = {};
+              Object.keys(st.checklist || {}).forEach(function (ck) {
+                cl[ck] = Array.isArray(st.checklist[ck]) ? st.checklist[ck].map(function (x) { return !!x; }) : [];
+              });
+              st.checklist = cl;
+              var d3 = st.deferred3 || {};
+              st.deferred3 = { registered: !!d3.registered, confirmed: !!d3.confirmed, done: !!d3.done, note: typeof d3.note === 'string' ? d3.note : '' };
+              v = JSON.stringify(st);
+            }
+            localStorage.setItem(k, v);
+          });
           show(S.progressImported || 'Imported.', false);
           setTimeout(function () { location.reload(); }, 900);
         } catch (e) {
