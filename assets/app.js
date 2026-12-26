@@ -172,7 +172,7 @@
   /* ---------- games in main nav (phase-0 fix, 2026-12-10) ----------
      Injected here so one file carries it to every page; the href
      prefix is borrowed from the existing Ask link so depth and
-     language stay correct. Sits before Ask a Human. */
+     language stay correct. Sits before Ask a Sheikh. */
   (function () {
     var nav = document.querySelector('.nav-links');
     if (!nav || nav.querySelector('[data-nav-games]')) return;
