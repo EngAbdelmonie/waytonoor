@@ -7,7 +7,7 @@
 - [English homepage](https://waytonoor.com/en/): start here (English)
 - [The Qur'an](https://waytonoor.com/mushaf/): all 114 surahs, Uthmani script with audio
 - [First 30 Days journey](https://waytonoor.com/en/journey/): structured path for new Muslims
-- [Ask a human](https://waytonoor.com/en/ask.html): ask a real person a question
+- [Ask a Sheikh](https://waytonoor.com/en/ask.html): ask a sheikh a question
 - [Video library](https://waytonoor.com/en/videos.html): curated videos in 9 languages
 - [Sitemap](https://waytonoor.com/sitemap.xml): full index of public pages in Arabic and English
 
