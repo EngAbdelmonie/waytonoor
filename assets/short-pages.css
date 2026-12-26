@@ -62,3 +62,11 @@ img{max-width:100%}
   .sp-dests h2{font-size:1.12rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Group 2 units: compact unit head figure on phones so the section
+   list starts earlier; original figure/caption kept, only sized. */
+@media (max-width:760px){
+  [data-orig="unit-head"] .hy-uhead{padding-top:14px;padding-bottom:14px}
+  [data-orig="unit-head"] figure.hy-arch{max-height:170px;overflow:hidden;margin-top:10px}
+  [data-orig="unit-head"] figure.hy-arch img{max-height:130px;object-fit:cover;width:100%}
+}

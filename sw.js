@@ -1,6 +1,6 @@
-/* WayToNoor service worker — v14 (short-pages homepage) (network-first for code AND data so fixes and
+/* WayToNoor service worker — v15 (short-pages units) (network-first for code AND data so fixes and
    content updates reach returning visitors; only successful responses cached) */
-var CACHE = 'waytonoor-v14';
+var CACHE = 'waytonoor-v15';
 var CORE = ['./', './index.html', './en/index.html', './about.html', './ask.html', './community.html', './play.html', './privacy.html', './terms.html', './assets/styles.css', './assets/short-pages.css', './assets/app.js', './manifest.webmanifest','./search.html','./videos.html','./data/search-index.json'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
