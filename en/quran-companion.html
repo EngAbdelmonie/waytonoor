@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quran Companion by WayToNoor: an idea under study for on-device recitation follow-along. It may miss a mistake, and it does not replace a teacher. Register interest with no launch promise, date, or price.">
+<title>Quran Companion — Register Your Interest | WayToNoor</title>
+<link rel="canonical" href="https://waytonoor.com/en/quran-companion.html">
+<link rel="alternate" hreflang="en" href="https://waytonoor.com/en/quran-companion.html">
+<link rel="alternate" hreflang="ar" href="https://waytonoor.com/quran-companion.html">
+<style>
+:root{
+  --teal:#0f4c4c; --emerald:#126a5c; --emerald-soft:#e6f2ef;
+  --sand:#f7f1e3; --paper:#fffdf8; --ink:#1e2a28; --muted:#445853;
+  --line:#d9e2de; --gold:#a8822f; --amber-bg:#fdf3d7; --amber-line:#d9a93b;
+  --amber-ink:#5c4303; --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.7;font-size:17px;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--teal);color:#fff;
+  padding:8px 16px;border-radius:0 0 12px 12px;z-index:60;text-decoration:none}
+.skip:focus{top:0}
+header{position:sticky;top:0;z-index:40;background:rgba(255,253,248,.97);
+  border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:0 auto;padding:0 14px;height:60px;
+  display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;margin-inline-end:auto;min-width:0}
+.brand .mark{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--teal);
+  display:grid;place-items:center}
+.brand .name{font-weight:800;color:var(--teal);font-size:1.05rem;line-height:1.25;white-space:nowrap}
+.brand .sub{display:block;font-size:.72rem;font-weight:600;color:var(--muted);line-height:1.25}
+.hbtn{flex:0 0 auto;min-width:42px;height:42px;padding:0 12px;border:1px solid var(--line);
+  background:#fff;border-radius:999px;color:var(--teal);font:inherit;font-weight:700;
+  font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.hbtn:hover{background:var(--emerald-soft)}
+a.hbtn{text-decoration:none}
+main{max-width:1080px;margin:0 auto;padding:0 14px 8px}
+.dests{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 2px}
+.dests a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:700;font-size:.95rem;
+  color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 10px}
+.dests a:hover{background:var(--emerald-soft)}
+.hero{margin-top:14px;background:linear-gradient(160deg,var(--teal),var(--emerald));
+  color:#fff;border-radius:24px;padding:30px 22px 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:220px;height:220px;
+  border:2px solid rgba(255,255,255,.16);border-radius:50%}
+.hero::before{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:220px;height:220px;
+  border:2px solid rgba(255,255,255,.10);border-radius:50%}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);
+  border-radius:999px;padding:3px 14px;font-size:.88rem;font-weight:700;position:relative;z-index:1}
+h1{margin:14px 0 6px;font-size:clamp(2rem,7vw,3.1rem);line-height:1.25;position:relative;z-index:1}
+.hero p{margin:0;max-width:640px;font-size:1.08rem;position:relative;z-index:1}
+.hero .notyet{margin-top:14px;background:rgba(0,0,0,.22);border-radius:14px;padding:10px 16px;
+  font-weight:700;position:relative;z-index:1;max-width:640px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+  padding:10px 24px;border-radius:999px;font-weight:800;text-decoration:none;font-size:1rem;
+  border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn-gold{background:#e9c766;color:#3d2f02}
+.btn-gold:hover{background:#f2d47f}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.trust{margin-top:16px;background:var(--amber-bg);border:2px solid var(--amber-line);
+  border-radius:var(--radius);padding:16px 20px;color:var(--amber-ink)}
+.trust .big{font-size:1.3rem;font-weight:800;line-height:1.5;margin:0}
+.trust p{margin:6px 0 0}
+section{margin-top:34px;scroll-margin-top:76px}
+h2{margin:0 0 6px;color:var(--teal);font-size:1.55rem;line-height:1.4}
+.lead{margin:0 0 16px;color:var(--muted);max-width:720px}
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card .num{width:34px;height:34px;border-radius:50%;background:var(--emerald-soft);color:var(--teal);
+  font-weight:800;display:grid;place-items:center;margin-bottom:8px}
+.card h3{margin:0 0 4px;font-size:1.1rem;color:var(--teal)}
+.card p{margin:0;color:var(--muted)}
+.note{margin-top:12px;background:var(--sand);border:1px solid var(--line);
+  border-radius:14px;padding:12px 16px}
+.split{display:grid;grid-template-columns:1fr;gap:12px}
+.split .card ul{margin:6px 0 0;padding-inline-start:20px;color:var(--muted)}
+.split .card li{margin:4px 0}
+.teacher{background:var(--emerald-soft);border:1px solid var(--line);border-radius:24px;padding:22px}
+.teacher p{margin:0 0 8px;max-width:720px}
+.teacher .opt{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--teal);
+  font-weight:800;border-radius:999px;padding:2px 14px;font-size:.9rem;margin-bottom:10px}
+form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+input[type="email"]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;
+  padding:10px 14px;font:inherit;background:var(--paper);color:var(--ink)}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 0}
+legend{font-weight:700;padding:0 6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:10px 0;cursor:pointer}
+.check input{width:22px;height:22px;flex:0 0 auto;margin-top:4px;accent-color:var(--emerald)}
+.consent{background:var(--amber-bg);border:1.5px solid var(--amber-line);border-radius:14px;
+  padding:12px 16px;margin-top:16px;color:var(--amber-ink)}
+form .btn{width:100%;margin-top:18px;background:var(--teal);color:#fff}
+form .btn:hover{background:var(--emerald)}
+.result{display:none;margin-top:16px;border-radius:14px;padding:14px 18px;font-weight:700}
+.result.show{display:block;background:var(--emerald-soft);border:1.5px solid var(--emerald);color:var(--teal)}
+.result.err{display:block;background:#fdecec;border:1.5px solid #c0392b;color:#7b1d12}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:20px 14px 34px;
+  max-width:1080px;margin-inline:auto;color:var(--muted);font-size:.95rem}
+footer .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+footer p{margin:0}
+@media (max-width:560px){
+  .brand .sub{display:none}
+  .bar{gap:6px;padding:0 10px}
+  .hbtn{padding:0 10px;min-width:40px;height:40px}
+  .brand .name{font-size:1rem}
+}
+@media (min-width:720px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1fr 1fr}
+  .hero{padding:44px 40px 38px}
+  form .btn{width:auto;padding-inline:40px}
+  main{padding-inline:22px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="WayToNoor — top of page">
+      <span class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e9c766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V3c-3.5 0-6 .4-8 2z"/><path d="M12 5v14"/></svg>
+      </span>
+      <span class="name">WayToNoor<span class="sub">Quran Companion — interest test</span></span>
+    </a>
+    <button class="hbtn" type="button" data-nav="back" aria-label="Back to previous page" title="Back">&#8592;</button>
+    <button class="hbtn" type="button" data-nav="forward" aria-label="Forward to next page" title="Forward">&#8594;</button>
+    <a class="hbtn" href="../quran-companion.html" hreflang="ar">Arabic</a>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+  <nav class="dests" aria-label="Page sections">
+    <a href="#idea">The idea</a>
+    <a href="#trust">Trust limits</a>
+    <a href="#teacher">Teacher step</a>
+    <a href="#interest">Register interest</a>
+  </nav>
+
+  <div class="hero">
+    <span class="badge">An idea under study — 14-day interest test</span>
+    <h1>Quran Companion</h1>
+    <p>A future concept to help you review your own recitation: you read aloud, and the companion follows your reading on your device and gently points to a place worth a second look.</p>
+    <p class="notyet">Honest note up front: this capability does not exist today. There is no voice recording and no recitation analysis here; the page exists only to measure interest for 14 days.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#interest">Register your interest</a>
+      <a class="btn btn-ghost" href="#trust">See its limits first</a>
+    </div>
+  </div>
+
+  <div class="trust" role="note" aria-label="Trust label">
+    <p class="big">It may miss a mistake, and it does not replace a teacher.</p>
+    <p>This is the trust label that would appear with every alert if the idea is ever built: an alert is an invitation to review, never a final verdict on your reading.</p>
+  </div>
+
+  <section id="idea">
+    <h2>The idea in three steps</h2>
+    <p class="lead">How we imagine the experience in the future — not how it works today:</p>
+    <div class="cards">
+      <article class="card">
+        <div class="num" aria-hidden="true">1</div>
+        <h3>You read aloud</h3>
+        <p>You choose a passage and read it aloud, slowly, the way you read in your daily review.</p>
+      </article>
+      <article class="card">
+        <div class="num" aria-hidden="true">2</div>
+        <h3>Follow-along on your device</h3>
+        <p>The design goal is for the follow-along to happen on your own device, so your voice never leaves your phone. That is a goal if the idea is built, not a description of anything running now.</p>
+      </article>
+      <article class="card">
+        <div class="num" aria-hidden="true">3</div>
+        <h3>A gentle review alert</h3>
+        <p>If the companion notices a place that may deserve a second look, it points you to it calmly so you can review it yourself or show it to a teacher.</p>
+      </article>
+    </div>
+    <p class="note">None of these steps works today. What you see here is a page that explains the idea and measures interest — nothing more.</p>
+  </section>
+
+  <section id="trust">
+    <h2>Trust limits, stated plainly</h2>
+    <p class="lead">We would rather you know the limits before any enthusiasm:</p>
+    <div class="split">
+      <article class="card">
+        <h3>What it may help with one day</h3>
+        <ul>
+          <li>Drawing your attention to a place to review instead of passing it by unnoticed.</li>
+          <li>Encouraging you to re-read slowly and with care.</li>
+          <li>Preparing specific places to show your teacher instead of asking about everything.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>What it never claims</h3>
+        <ul>
+          <li>It may miss a mistake, and it does not replace a teacher.</li>
+          <li>It is not a confirmed correction, nor a full assessment of tajwid.</li>
+          <li>It is not an ijazah or a certificate of mastery in any form.</li>
+          <li>Only a teacher hears articulation and corrects performance face to face.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="teacher">
+    <h2>The teacher step — optional</h2>
+    <div class="teacher">
+      <span class="opt">Entirely optional</span>
+      <p>One day, if you wish, you could gather the places the companion flagged and show them to a teacher you trust, who listens to your reading and corrects what needs correcting. The companion prepares the questions; the teacher gives the answer.</p>
+      <p>This page books no appointment, contacts no teacher, and promises no teaching service. If you have a question now, <a href="ask.html">ask a sheikh</a>.</p>
+    </div>
+  </section>
+
+  <section id="interest">
+    <h2>Register interest only</h2>
+    <p class="lead">If the idea appeals to you, tell us what matters to you. This is interest registration to measure demand only: no launch promise, no date, and no price.</p>
+    <form id="interest-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="4b1c8e4f-fbc1-4531-9e84-37c950315073">
+      <input type="hidden" name="subject" value="Quran Companion appetite test — EN signup">
+      <input type="hidden" name="from_name" value="WayToNoor Quran Companion test">
+      <input type="hidden" name="redirect" value="https://waytonoor.com/en/quran-companion.html?sent=1#interest">
+      <label for="email">Your email address</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email"
+             placeholder="name@example.com" required>
+      <fieldset>
+        <legend>What matters most to you?</legend>
+        <label class="check"><input type="checkbox" name="want" value="on-device"> Follow-along on my device, with my voice never leaving it</label>
+        <label class="check"><input type="checkbox" name="want" value="gentle-alerts"> Gentle alerts for places I review myself</label>
+        <label class="check"><input type="checkbox" name="want" value="teacher-step"> An optional teacher step for the flagged places</label>
+      </fieldset>
+      <div class="consent">
+        <label class="check" style="margin:0">
+          <input type="checkbox" id="consent" name="consent" value="understood-no-promise" required>
+          <span>I understand this is interest registration only, with no launch promise, date, or price, and that the companion may miss a mistake and does not replace a teacher.</span>
+        </label>
+      </div>
+      <button class="btn" type="submit">Register my interest</button>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+          <input type="checkbox" name="botcheck" style="display:none">
+      <p style="color:var(--muted)">We use your email only to tell you the test result or if the idea moves a step forward. No spam, and we never sell data.</p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Questions? Contact us at <a href="https://waytonoor.com/en/?utm_source=quran-companion-test&utm_medium=landing&utm_campaign=appetite14">WayToNoor — a project to share Islam</a>. Quran Companion is an idea under study and offers no working capability today.</p>
+  <div class="row">
+    <button class="hbtn" type="button" data-nav="back">&#8592; Back</button>
+    <button class="hbtn" type="button" data-nav="forward">Forward &#8594;</button>
+    <a class="hbtn" href="#top">Top of page</a>
+    <a class="hbtn" href="../quran-companion.html" hreflang="ar">Arabic</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll("[data-nav]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    if (b.getAttribute("data-nav") === "back") { history.back(); }
+    else { history.forward(); }
+  });
+});
+if (new URLSearchParams(location.search).get("sent")==="1") { var r=document.getElementById("result"); r.className="result show"; r.textContent="Your interest registration arrived, thank you. This is interest only, with no launch promise, date, or price."; }
+document.getElementById("interest-form").addEventListener("submit", function (e) {
+  var email = document.getElementById("email").value.trim();
+  var consent = document.getElementById("consent").checked;
+  var box = document.getElementById("result");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    box.className = "result err";
+    box.textContent = "Please enter a valid email address so the interest registration can be completed.";
+    e.preventDefault(); return;
+  }
+  if (!consent) {
+    box.className = "result err";
+    box.textContent = "Please first confirm that you understand this is interest registration only, with no launch promise, date, or price.";
+    e.preventDefault(); return;
+  }
+  box.className = "result show";
+  box.textContent = "Sending your interest registration...";
+});
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "82bce22b88414ae58d89146b26aaf6bc"}'></script><!-- End Cloudflare Web Analytics --></body>
+</html>
