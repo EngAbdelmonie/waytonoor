@@ -45,6 +45,15 @@ main{max-width:1080px;margin:0 auto;padding:0 14px 8px}
 .dests a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:700;font-size:.95rem;
   color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 10px}
 .dests a:hover{background:var(--emerald-soft)}
+.site-nav{max-width:1080px;margin:0 auto;padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:8px}
+.site-nav a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:700;font-size:.95rem;
+  color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.site-nav a:hover{background:var(--emerald-soft)}
+.site-nav a[aria-current="page"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.hn-sheikh{position:fixed;bottom:18px;inset-inline-start:18px;z-index:998;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 20px;box-shadow:0 14px 32px rgba(15,76,76,.35);display:flex;align-items:center;gap:9px;min-height:52px}
+.hn-sheikh .hn-dot{width:10px;height:10px;border-radius:50%;background:#7ee2b8;flex:0 0 10px}
+.hn-sheikh small{display:block;font-weight:600;font-size:.74rem;opacity:.88;line-height:1.3}
+@media(max-width:560px){.hn-sheikh{bottom:14px;inset-inline-start:14px;padding:9px 16px}.hn-sheikh small{display:none}}
 .hero{margin-top:14px;background:linear-gradient(160deg,var(--teal),var(--emerald));
   color:#fff;border-radius:24px;padding:30px 22px 26px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:220px;height:220px;
@@ -69,7 +78,7 @@ h1{margin:14px 0 6px;font-size:clamp(2rem,7vw,3.1rem);line-height:1.3;position:r
   border-radius:var(--radius);padding:16px 20px;color:var(--amber-ink)}
 .trust .big{font-size:1.3rem;font-weight:800;line-height:1.6;margin:0}
 .trust p{margin:6px 0 0}
-section{margin-top:34px;scroll-margin-top:76px}
+section{margin-top:34px;scroll-margin-top:176px}
 h2{margin:0 0 6px;color:var(--teal);font-size:1.55rem;line-height:1.45}
 .lead{margin:0 0 16px;color:var(--muted);max-width:720px}
 .cards{display:grid;grid-template-columns:1fr;gap:12px}
@@ -126,7 +135,7 @@ footer p{margin:0}
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header>
   <div class="bar">
-    <a class="brand" href="#top" aria-label="طريق النور — أعلى الصفحة">
+    <a class="brand" href="index.html" aria-label="طريق النور — الرئيسية">
       <span class="mark" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e9c766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V3c-3.5 0-6 .4-8 2z"/><path d="M12 5v14"/></svg>
       </span>
@@ -136,6 +145,13 @@ footer p{margin:0}
     <button class="hbtn" type="button" data-nav="forward" aria-label="تقدم للصفحة التالية" title="تقدم">&#8592;</button>
     <a class="hbtn" href="en/quran-companion.html" hreflang="en" lang="en">English</a>
   </div>
+  <nav class="site-nav" aria-label="تنقّل الموقع">
+    <a href="index.html">الرئيسية</a>
+    <a href="mushaf/index.html">المصحف</a>
+    <a href="journey/index.html" title="أول ٣٠ يومًا">الرحلة</a>
+    <a href="ask.html">اسأل شيخًا</a>
+    <a href="quran-companion.html" aria-current="page">رفيق التلاوة</a>
+  </nav>
 </header>
 
 <main id="main">
@@ -251,15 +267,18 @@ footer p{margin:0}
 </main>
 
 <footer>
-  <p>عندك سؤال؟ تواصل معنا على <a href="https://waytonoor.com/?utm_source=quran-companion-test&utm_medium=landing&utm_campaign=appetite14">موقع مشروع طريق النور لنشر الإسلام</a>. رفيق التلاوة فكرة قيد الدراسة ولا يقدّم أي قدرة عاملة اليوم.</p>
+  <p>عندك سؤال؟ <a href="ask.html">اسأل شيخًا</a>، أو ارجع إلى <a href="index.html">موقع مشروع طريق النور لنشر الإسلام</a>. رفيق التلاوة فكرة قيد الدراسة ولا يقدّم أي قدرة عاملة اليوم. قد يفوته خطأ، ولا يغني عن معلم.</p>
   <div class="row">
     <button class="hbtn" type="button" data-nav="back">&#8594; رجوع</button>
     <button class="hbtn" type="button" data-nav="forward">تقدم &#8592;</button>
+    <a class="hbtn" href="index.html">الرئيسية</a>
     <a class="hbtn" href="#top">أعلى الصفحة</a>
     <a class="hbtn" href="en/quran-companion.html" hreflang="en" lang="en">English</a>
   </div>
 </footer>
 
+<a class="hn-sheikh" href="ask.html"><span class="hn-dot"></span><span>اسأل شيخًا<small>نرد على بريدك خلال أيام العمل</small></span></a>
+<script src="assets/app.js"></script>
 <script>
 document.querySelectorAll("[data-nav]").forEach(function (b) {
   b.addEventListener("click", function () {
