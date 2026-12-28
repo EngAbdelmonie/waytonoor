@@ -1969,3 +1969,116 @@
   document.addEventListener('wtn:progress', paintChain);
   window.addEventListener('storage', paintChain);
 })();
+
+/* WayToNoor tasmee mode (QC-2026-2306, owner approved 2026-12-28):
+   self-recitation word by word inside every surah page, over the
+   existing Tanzil Uthmani text. No automatic error detection. */
+(function () {
+  'use strict';
+  var root = document.querySelector('.mushaf-reader');
+  if (!root) return;
+  var lang = root.getAttribute('data-lang') === 'en' ? 'en' : 'ar';
+  var L = lang === 'en' ? {
+    title: 'Recite from memory, word by word',
+    honest: 'Honesty note: this is self-practice. Words are hidden and revealed one by one, and you mark your own mistakes. It does not detect errors automatically, it may miss a mistake, and it does not replace a teacher.',
+    start: 'Start recitation practice', exit: 'Exit practice',
+    nextWord: 'Next word', showAyah: 'Show the ayah',
+    mark: 'Mark last word as a mistake',
+    prevAyah: 'Previous ayah', nextAyah: 'Next ayah',
+    ayah: 'Ayah', shown: 'shown', marked: 'marked'
+  } : {
+    title: 'سمّع من حفظك، كلمة بكلمة',
+    honest: 'وسم صدق: ده تدريب حفظ ذاتي، الكلمات بتتخفى وتظهر كلمة بكلمة وانت تعلّم مكان غلطك بنفسك. مش كشف أخطاء تلقائي، وقد يفوتك خطأ، ولا يغني عن معلم.',
+    start: 'ابدأ التسميع', exit: 'اخرج من التسميع',
+    nextWord: 'الكلمة اللي بعدها', showAyah: 'اظهر الآية',
+    mark: 'علّم آخر كلمة غلط',
+    prevAyah: 'الآية اللي قبلها', nextAyah: 'الآية اللي بعدها',
+    ayah: 'آية', shown: 'ظهر', marked: 'معلّمة'
+  };
+  var ayahs = Array.prototype.slice.call(root.querySelectorAll('.ayah'));
+  if (!ayahs.length) return;
+  var originals = ayahs.map(function (a) {
+    var el = a.querySelector('.ayah-ar');
+    return el ? el.textContent : '';
+  });
+  var on = false, idx = 0, revealed = 0, mistakes = {};
+  var bar = document.createElement('div');
+  bar.className = 'tasmee-bar';
+  bar.innerHTML = '<strong class="tasmee-title"></strong>' +
+    '<p class="tasmee-honest" hidden></p>' +
+    '<div class="tasmee-btns">' +
+    '<button type="button" class="mp-btn tasmee-toggle"></button>' +
+    '<span class="tasmee-tools" hidden>' +
+    '<button type="button" class="mp-btn" data-t="nextWord"></button>' +
+    '<button type="button" class="mp-btn" data-t="showAyah"></button>' +
+    '<button type="button" class="mp-btn" data-t="mark"></button>' +
+    '<button type="button" class="mp-btn" data-t="prevAyah"></button>' +
+    '<button type="button" class="mp-btn" data-t="nextAyah"></button>' +
+    '</span></div><p class="tasmee-prog" aria-live="polite"></p>';
+  bar.querySelector('.tasmee-title').textContent = L.title;
+  bar.querySelector('.tasmee-honest').textContent = L.honest;
+  var toggle = bar.querySelector('.tasmee-toggle');
+  var tools = bar.querySelector('.tasmee-tools');
+  var honest = bar.querySelector('.tasmee-honest');
+  var prog = bar.querySelector('.tasmee-prog');
+  toggle.textContent = L.start;
+  tools.querySelectorAll('button').forEach(function (b) {
+    b.textContent = L[b.getAttribute('data-t')];
+  });
+  var player = root.querySelector('.mushaf-player');
+  if (player && player.parentNode) player.parentNode.insertBefore(bar, player.nextSibling);
+  else root.insertBefore(bar, root.firstChild);
+
+  function words() { return originals[idx].split(/\s+/).filter(Boolean); }
+  function render() {
+    ayahs.forEach(function (a, i) {
+      var el = a.querySelector('.ayah-ar');
+      if (!el) return;
+      a.classList.toggle('tasmee-current', on && i === idx);
+      if (!on || i !== idx) { el.textContent = originals[i]; return; }
+      el.textContent = '';
+      words().forEach(function (w, wi) {
+        var s = document.createElement('span');
+        s.className = 'tasmee-w' + (wi >= revealed ? ' tasmee-hidden' : '') +
+          (mistakes[wi] ? ' tasmee-mistake' : '');
+        s.textContent = w;
+        s.setAttribute('data-wi', wi);
+        el.appendChild(s);
+        el.appendChild(document.createTextNode(' '));
+      });
+    });
+    if (on) {
+      var m = Object.keys(mistakes).length;
+      prog.textContent = L.ayah + ' ' + (idx + 1) + ' / ' + ayahs.length +
+        ' — ' + L.shown + ' ' + Math.min(revealed, words().length) + ' / ' + words().length +
+        (m ? ' — ' + L.marked + ' ' + m : '');
+    } else prog.textContent = '';
+  }
+  function setOn(v) {
+    on = v; revealed = 0; mistakes = {};
+    toggle.textContent = on ? L.exit : L.start;
+    tools.hidden = !on; honest.hidden = !on;
+    render();
+    if (on && ayahs[idx]) ayahs[idx].scrollIntoView({ block: 'center' });
+  }
+  toggle.addEventListener('click', function () { setOn(!on); });
+  tools.addEventListener('click', function (e) {
+    var t = e.target.getAttribute && e.target.getAttribute('data-t');
+    if (!t) return;
+    if (t === 'nextWord') revealed = Math.min(words().length, revealed + 1);
+    else if (t === 'showAyah') revealed = words().length;
+    else if (t === 'mark' && revealed > 0) mistakes[revealed - 1] = true;
+    else if (t === 'nextAyah') { idx = Math.min(ayahs.length - 1, idx + 1); revealed = 0; mistakes = {}; }
+    else if (t === 'prevAyah') { idx = Math.max(0, idx - 1); revealed = 0; mistakes = {}; }
+    render();
+    if ((t === 'nextAyah' || t === 'prevAyah') && ayahs[idx]) ayahs[idx].scrollIntoView({ block: 'center' });
+  });
+  root.addEventListener('click', function (e) {
+    if (!on || !e.target.classList || !e.target.classList.contains('tasmee-w')) return;
+    var wi = parseInt(e.target.getAttribute('data-wi'), 10);
+    if (wi >= revealed) revealed = wi + 1;
+    else if (mistakes[wi]) delete mistakes[wi];
+    else mistakes[wi] = true;
+    render();
+  });
+})();

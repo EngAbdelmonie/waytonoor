@@ -776,3 +776,16 @@ img{max-width:100%}
 /* skip link (a11y, 2026-12-13) */
 .skip-link{position:absolute;inset-inline-start:1rem;top:-4rem;z-index:200;background:var(--teal);color:#fff;padding:.6rem 1.1rem;border-radius:0 0 .6rem .6rem;text-decoration:none;font-weight:700;transition:top .15s}
 .skip-link:focus{top:0;color:#fff} /* QC-2026-378: 320px reflow guard */ @media (max-width:320px){html,body{overflow-x:hidden}body{font-size:1rem}.container{padding:0 12px}.section{padding:36px 0}.grid,.grid-3{grid-template-columns:1fr;gap:14px}.card{padding:16px}h1{font-size:1.75rem}h2{font-size:1.35rem}.hero{padding:44px 0 40px}.btn{padding:12px 16px;max-width:100%;white-space:normal}table{display:block;overflow-x:auto}img,iframe,video{max-width:100%}} /* QC-2026-378: print */ @media print{.site-header,.site-footer,.nav,.nav-actions,.lang-switch,.nav-toggle,.skip-link,.btn,button,form,iframe,.vid-facade{display:none!important}body{background:#fff;color:#000;font-size:12pt}.section,.section-alt,.section-green,.hero{background:#fff!important;color:#000;padding:16px 0}.hero h1,.hero p,.hero .tagline{color:#000}.container,.article{max-width:none;padding:0}.card,.note,.warn-note{box-shadow:none;border:1px solid #999;break-inside:avoid}a{color:#000;text-decoration:underline}img{max-width:100%}}
+
+/* WayToNoor tasmee mode (QC-2026-2306) */
+.tasmee-bar{margin:14px 0;padding:14px;border:2px solid var(--teal,#0f4c4c);border-radius:14px}
+.tasmee-title{display:block;font-size:1.15rem;margin-bottom:6px}
+.tasmee-honest{background:#fff3cd;color:#5b4a00;border-radius:10px;padding:10px;font-weight:700}
+.tasmee-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tasmee-tools{display:flex;flex-wrap:wrap;gap:8px}
+.tasmee-prog{margin:8px 0 0;font-weight:700}
+.ayah.tasmee-current{outline:3px solid #e9c46a;border-radius:12px;padding:8px}
+.tasmee-w{padding:2px 6px;border-radius:8px;cursor:pointer}
+.tasmee-hidden{background:#123;color:transparent;user-select:none}
+.tasmee-mistake{background:#f8d7da;color:#842029;text-decoration:underline}
+@media print{.tasmee-bar{display:none!important}}
