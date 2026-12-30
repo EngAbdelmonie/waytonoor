@@ -159,15 +159,16 @@
   }
   window.wtnUnitPracticeChanged = unitMaybeComplete;
 
+  function plainObj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
   function load() {
-    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+    try { return plainObj(JSON.parse(localStorage.getItem(STORE_KEY))); }
     catch (e) { return {}; }
   }
   function save(st) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
     document.dispatchEvent(new CustomEvent('wtn:progress'));
   }
-  function store() { var st = load(); st.lessons = st.lessons || {}; st.unitQuiz = st.unitQuiz || {}; st.checklist = st.checklist || {}; st.deferred3 = st.deferred3 || { registered: false, confirmed: false, done: false, note: '' }; return st; }
+  function store() { var st = load(); st.lessons = plainObj(st.lessons); st.unitQuiz = plainObj(st.unitQuiz); st.checklist = plainObj(st.checklist); st.deferred3 = plainObj(st.deferred3); if (typeof st.deferred3.note !== 'string') st.deferred3.note = ''; return st; }
 
   /* ---------- games in main nav (phase-0 fix, 2026-12-10) ----------
      Injected here so one file carries it to every page; the href
@@ -311,7 +312,7 @@
       if (ls.practice && ls.best !== null && ls.best !== undefined) done++;
       if (ls.best !== null && ls.best !== undefined) { sum += ls.best; scored++; }
     }
-    return { done: done, total: info.lessons, avg: scored ? Math.round(sum / scored) : null };
+    return { done: done, total: info.lessons, avg: scored ? Math.round(sum / info.lessons) : null };
   }
 
   /* ---------- ladder rendering ---------- */
@@ -485,6 +486,10 @@
       } else { scoreLine.textContent = ''; }
     }
     paintScore();
+    if (ls.attempts > 0 && ls.review === false && Array.isArray(ls.missed) && ls.missed.length) {
+      checkBtn.disabled = true;
+      setTimeout(function () { gateRetry(ls.missed.map(function (n) { return { n: n, note: '' }; })); }, 0);
+    }
 
     function gateRetry(missed) {
       /* After a non-perfect attempt, the next attempt opens only after the
@@ -543,6 +548,8 @@
       var e = lessonState(st2, quiz.level, quiz.lesson);
       e.attempts = (e.attempts || 0) + 1;
       e.best = (e.best === null || e.best === undefined) ? pct : Math.max(e.best, pct);
+      e.review = missed.length === 0;
+      e.missed = missed.map(function (m) { return m.n; });
       st2.lessons[key] = e; save(st2);
       paintScore();
       checkBtn.style.display = 'none';
@@ -891,7 +898,7 @@
       var out = {};
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
-        if (k && k.indexOf('wtn.') === 0) out[k] = localStorage.getItem(k);
+        if (k && (k.indexOf('wtn.') === 0 || k === 'wtn_reciter')) out[k] = localStorage.getItem(k);
       }
       return out;
     }
@@ -907,6 +914,17 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
       show(S.progressExported || 'Downloaded.', false);
     });
+    var eraseBtn = document.createElement('button');
+    eraseBtn.type = 'button'; eraseBtn.className = 'btn btn-sand btn-small';
+    eraseBtn.textContent = (PD.lang === 'en') ? 'Erase my data from this device' : 'امسح بياناتي من هذا الجهاز';
+    eraseBtn.addEventListener('click', function () {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && (k.indexOf('wtn.') === 0 || k === 'wtn_reciter' || k.indexOf('wtn_') === 0)) keys.push(k); }
+      keys.forEach(function (k) { localStorage.removeItem(k); });
+      show((PD.lang === 'en') ? 'Your data was erased from this device.' : 'اتمسحت بياناتك من هذا الجهاز.', false);
+      setTimeout(function () { location.reload(); }, 900);
+    });
+    box.appendChild(eraseBtn);
     var fileInput = box.querySelector('[data-progress-file]');
     var impBtn = box.querySelector('[data-progress-import]');
     if (impBtn && fileInput) impBtn.addEventListener('click', function () { fileInput.click(); });
@@ -919,8 +937,11 @@
           var parsed = JSON.parse(String(reader.result || ''));
           var data = parsed && parsed.data;
           if (!data || typeof data !== 'object') throw new Error('bad file');
-          var keys = Object.keys(data).filter(function (k) { return k.indexOf('wtn.') === 0 && typeof data[k] === 'string'; });
+          var keys = Object.keys(data).filter(function (k) { return (k.indexOf('wtn.') === 0 || k === 'wtn_reciter') && typeof data[k] === 'string'; });
           if (!keys.length) throw new Error('no keys');
+          var snapshot = {};
+          keys.forEach(function (k) { snapshot[k] = localStorage.getItem(k); });
+          try {
           keys.forEach(function (k) {
             var v = data[k];
             if (k === 'wtn.progress.v1') {
@@ -960,6 +981,10 @@
             }
             localStorage.setItem(k, v);
           });
+          } catch (err) {
+            keys.forEach(function (k) { if (snapshot[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, snapshot[k]); });
+            throw err;
+          }
           show(S.progressImported || 'Imported.', false);
           setTimeout(function () { location.reload(); }, 900);
         } catch (e) {

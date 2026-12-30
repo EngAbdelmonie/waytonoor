@@ -789,3 +789,8 @@ img{max-width:100%}
 .tasmee-hidden{background:#123;color:transparent;user-select:none}
 .tasmee-mistake{background:#f8d7da;color:#842029;text-decoration:underline}
 @media print{.tasmee-bar{display:none!important}}
+
+/* real-service audit 2026-12-29: print + anchor fixes */
+@media print{.wtn-wa-float,.ayah-actions,.tasmee-bar{display:none!important}}
+html:has([data-hy-progress]){scroll-padding-top:139px}
+@media(max-width:760px){html:has([data-hy-progress]){scroll-padding-top:135px}}
