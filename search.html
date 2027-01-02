@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png"><style>.lock-badge{display:inline-block;padding:1px 10px;border-radius:999px;background:#f3e2c7;color:#7a5410;font-size:.82rem;font-weight:700;vertical-align:middle}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://waytonoor.com/search.html#webpage", "url": "https://waytonoor.com/search.html", "name": "بحث في الموقع — طريق النور", "description": "ابحث في وحدات طريق النور ودروسه وسوره وأبوابه — بحث فوري يعمل على جهازك ولا يرسل ما تكتبه لأي خادم.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://waytonoor.com/#website", "url": "https://waytonoor.com/", "name": "WayToNoor — طريق النور"}}</script></head>
+</head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
 <header class="site-header"><div class="container nav">
@@ -96,13 +96,14 @@
     if(!IDX||q.length<2) return;
     var words=q.split(' '), hits=[];
     var surahIntent=/(^|\s)(surah|سورة|سوره)(\s|$)/.test(q)||/^\d{1,3}$/.test(q);
-    var typeW={unit:6,door:5,journey:5,video:4,videos:3,page:2,surah:0};
+    var typeW={unit:6,door:5,journey:5,section:4,video:4,videos:3,page:2,surah:0};
     IDX.forEach(function(e){
       var h=norm(e.t+' '+(e.k||'')+' '+e.h), score=0, matched=0;
       words.forEach(function(w){ if(h.indexOf(w)!==-1){ matched++;
         score+= (norm(e.t).indexOf(w)!==-1?3:(norm(e.k||'').indexOf(w)!==-1?2:1)); } });
       if(matched>=words.length){
         if(words.length>1 && norm(e.t+' '+(e.k||'')).indexOf(q)!==-1) score+=5;
+        if(norm(e.t).indexOf(q)===0) score+=6;
         score+= surahIntent ? (e.ty==='surah'?6:0) : (typeW[e.ty]||0);
         hits.push({e:e,score:score}); }
     });
