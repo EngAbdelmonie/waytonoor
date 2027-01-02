@@ -794,3 +794,12 @@ img{max-width:100%}
 @media print{.wtn-wa-float,.ayah-actions,.tasmee-bar{display:none!important}}
 html:has([data-hy-progress]){scroll-padding-top:139px}
 @media(max-width:760px){html:has([data-hy-progress]){scroll-padding-top:135px}}
+
+/* WayToNoor ayah anchors + saved reading position (2027-01-02) */
+.ayah{scroll-margin-top:150px}
+.ayah.ayah-target{background:var(--emerald-light);box-shadow:inset 0 0 0 2px var(--emerald);border-radius:12px}
+a.ayah-num{text-decoration:none;cursor:pointer}
+a.ayah-num:hover,a.ayah-num:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+.mushaf-resume{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0;padding:12px 14px;border:2px solid var(--teal,#0f4c4c);border-radius:14px;font-weight:700}
+.mushaf-resume-btn{margin-inline-start:auto}
+@media print{.mushaf-resume{display:none!important}}

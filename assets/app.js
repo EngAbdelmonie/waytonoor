@@ -1408,17 +1408,44 @@
     });
   }
 
-  /* ---------------- index page: live search ---------------- */
+  /* ---------------- index page: live search ----------------
+     Arabic-normalised both ways (2027-01-02 owner order): ة/ه,
+     إأآ/ا, ى/ي, ؤ/و, ئ/ي, diacritics and tatweel dropped, Eastern
+     digits ٠-٩ / ۰-۹ read as 0-9, apostrophes/hyphens ignored, so
+     «الفاتحه» «ال عمران» «الاسراء» «الانبياء» «٢» all find their
+     surah. A digits-only query matches the surah number exactly. */
   var search = document.querySelector(".mushaf-search input");
   if (search) {
     var rows = Array.prototype.slice.call(document.querySelectorAll(".surah-row"));
     var empty = document.querySelector(".surah-empty");
+    var norm = function (t) {
+      return (t || "").toLowerCase()
+        .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+        .replace(/[إأآٱ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+        .replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+        .replace(/['’`\-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    };
+    var hays = rows.map(function (row) {
+      return norm((row.getAttribute("data-search") || "") + " " + (row.textContent || ""));
+    });
     search.addEventListener("input", function () {
-      var q = search.value.trim().toLowerCase();
+      var q = norm(search.value);
       var shown = 0;
-      rows.forEach(function (row) {
-        var hay = (row.getAttribute("data-search") || "").toLowerCase();
-        var hit = !q || hay.indexOf(q) !== -1;
+      rows.forEach(function (row, i) {
+        var hay = hays[i];
+        var hit;
+        if (!q) hit = true;
+        else if (/^\d+$/.test(q)) hit = hay.split(" ")[0] === q;
+        else hit = q.split(" ").every(function (tok) {
+          return hay.indexOf(tok) !== -1;
+        });
         row.style.display = hit ? "" : "none";
         if (hit) shown++;
       });
@@ -2106,4 +2133,130 @@
     else mistakes[wi] = true;
     render();
   });
+})();
+
+/* WayToNoor — ayah anchors + saved reading position (2027-01-02,
+   owner order: fix surah search, ayah anchors, save reading spot).
+   Every ayah gets a shareable #a{n} anchor (the ayah number itself
+   becomes the link), opening such a link scrolls to and highlights
+   that ayah, and the reader's place is kept on this device only
+   under 'wtn.mushaf.v1' (so the site's export/erase covers it) with
+   a "continue where you left off" bar on the mushaf index and on
+   the surah page. No account, no server, nothing leaves the device. */
+(function () {
+  'use strict';
+  var KEY = 'wtn.mushaf.v1';
+  var isEn = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; }
+  }
+  function save(v) {
+    try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+  }
+  function resumeBar(href, label, btn) {
+    var bar = document.createElement('p');
+    bar.className = 'mushaf-resume';
+    var span = document.createElement('span');
+    span.textContent = label;
+    var a = document.createElement('a');
+    a.className = 'btn mushaf-resume-btn';
+    a.href = href;
+    a.textContent = btn;
+    bar.appendChild(span);
+    bar.appendChild(a);
+    return bar;
+  }
+
+  var root = document.querySelector('.mushaf-reader');
+  var searchBox = document.querySelector('.mushaf-search');
+
+  /* ---- mushaf index: continue where you left off ---- */
+  if (!root && searchBox) {
+    var saved = load();
+    if (saved && saved.surah && saved.ayah > 1) {
+      var file = ('00' + saved.surah).slice(-3) + '.html#a' + saved.ayah;
+      var name = saved.name || (isEn ? ('Surah ' + saved.surah) : ('سورة ' + saved.surah));
+      var label = isEn
+        ? ('Continue where you left off: ' + name + ', ayah ' + saved.ayah + '.')
+        : ('أكمل من حيث وقفت: ' + name + '، آية ' + saved.ayah + '.');
+      searchBox.parentNode.insertBefore(
+        resumeBar(file, label, isEn ? 'Continue reading' : 'أكمل القراءة'),
+        searchBox);
+    }
+    return;
+  }
+  if (!root) return;
+
+  var ayahs = Array.prototype.slice.call(root.querySelectorAll('.ayah'));
+  if (!ayahs.length) return;
+  var surahNo = parseInt(root.getAttribute('data-surah'), 10) || 0;
+  var h1 = root.querySelector('h1');
+  var surahName = h1 ? h1.textContent.trim() : '';
+
+  /* ---- anchors: id per ayah, number becomes its link ---- */
+  ayahs.forEach(function (el) {
+    var n = el.getAttribute('data-n');
+    if (!n) return;
+    if (!el.id) el.id = 'a' + n;
+    var num = el.querySelector('.ayah-num');
+    if (num && num.tagName !== 'A') {
+      var a = document.createElement('a');
+      a.className = num.className;
+      a.href = '#a' + n;
+      a.textContent = num.textContent;
+      a.title = isEn ? ('Link to ayah ' + n) : ('رابط الآية ' + n);
+      a.setAttribute('aria-label', a.title);
+      num.parentNode.replaceChild(a, num);
+    }
+  });
+
+  function goToHash() {
+    var m = /^#(?:a|ayah-)(\d+)$/.exec(window.location.hash || '');
+    ayahs.forEach(function (el) { el.classList.remove('ayah-target'); });
+    if (!m) return false;
+    var el = document.getElementById('a' + m[1]);
+    if (!el) return false;
+    el.classList.add('ayah-target');
+    el.scrollIntoView({ block: 'center' });
+    return true;
+  }
+  window.addEventListener('hashchange', goToHash);
+
+  /* ---- saved position: nearest ayah to the top third, on scroll ---- */
+  var ticking = false;
+  function record() {
+    ticking = false;
+    var line = window.innerHeight / 3;
+    var current = null;
+    for (var i = 0; i < ayahs.length; i++) {
+      var r = ayahs[i].getBoundingClientRect();
+      if (r.top <= line) current = ayahs[i];
+      else break;
+    }
+    if (!current) return;
+    var n = parseInt(current.getAttribute('data-n'), 10);
+    if (!n) return;
+    var prev = load();
+    if (prev && prev.surah === surahNo && prev.ayah === n) return;
+    save({ surah: surahNo, ayah: n, name: surahName, ts: Date.now() });
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.setTimeout(record, 250); }
+  }, { passive: true });
+
+  /* ---- resume bar on the surah page (only when no anchor given) ---- */
+  var hadHash = goToHash();
+  if (!hadHash) {
+    var s2 = load();
+    if (s2 && s2.surah === surahNo && s2.ayah > 1) {
+      var player = root.querySelector('.mushaf-player');
+      var bar2 = resumeBar('#a' + s2.ayah,
+        isEn ? ('You stopped at ayah ' + s2.ayah + ' last time.')
+             : ('وقفت عند الآية ' + s2.ayah + ' آخر مرة.'),
+        isEn ? 'Go to it' : 'اذهب إليها');
+      if (player && player.parentNode) {
+        player.parentNode.insertBefore(bar2, player.nextSibling);
+      }
+    }
+  }
 })();
