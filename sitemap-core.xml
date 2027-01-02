@@ -5419,4 +5419,18 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://waytonoor.com/en/journey/level-5/section-10.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://waytonoor.com/journey/level-5/section-10.html"/>
 </url>
+<url>
+<loc>https://waytonoor.com/search.html</loc>
+<lastmod>2027-01-02</lastmod>
+<xhtml:link rel="alternate" hreflang="ar" href="https://waytonoor.com/search.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://waytonoor.com/en/search.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://waytonoor.com/search.html"/>
+</url>
+<url>
+<loc>https://waytonoor.com/en/search.html</loc>
+<lastmod>2027-01-02</lastmod>
+<xhtml:link rel="alternate" hreflang="ar" href="https://waytonoor.com/search.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://waytonoor.com/en/search.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://waytonoor.com/search.html"/>
+</url>
 </urlset>

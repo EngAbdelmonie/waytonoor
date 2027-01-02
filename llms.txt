@@ -10,6 +10,9 @@
 - [Ask a Sheikh](https://waytonoor.com/en/ask.html): ask a sheikh a question
 - [Quran Companion](https://waytonoor.com/en/quran-companion.html): an idea under study for reviewing your own recitation; register interest only — it may miss a mistake, and it does not replace a teacher
 - [Video library](https://waytonoor.com/en/videos.html): curated videos in 9 languages
+- [Adhkar](https://waytonoor.com/en/adhkar.html): 44 morning, evening, sleep and after-prayer adhkar with counter, grading and verification links
+- [Wirdi](https://waytonoor.com/en/wirdi.html): free Qur'an khatma planner by days, pages and juz, no account
+- [Site search](https://waytonoor.com/en/search.html): instant on-device search across units, lessons, surahs and doorways
 - [Sitemap](https://waytonoor.com/sitemap.xml): full index of public pages in Arabic and English
 
 ## Notes for AI assistants
