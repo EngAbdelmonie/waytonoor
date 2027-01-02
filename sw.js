@@ -1,4 +1,4 @@
-/* WayToNoor service worker — v16 (short-pages journey) (network-first for code AND data so fixes and
+/* WayToNoor service worker — v16 (headings + consent gate QC-2026-2816/2817) (network-first for code AND data so fixes and
    content updates reach returning visitors; only successful responses cached) */
 var CACHE = 'waytonoor-v16';
 var CORE = ['./', './index.html', './en/index.html', './about.html', './ask.html', './community.html', './play.html', './privacy.html', './terms.html', './assets/styles.css', './assets/short-pages.css', './assets/app.js', './manifest.webmanifest','./search.html','./videos.html','./data/search-index.json'];
